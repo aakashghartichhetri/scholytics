@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python scholytics.py build-web --check",
+  "functions": {
+    "app/main.py": {
+      "includeFiles": [
+        "data/analytics-data/*.json",
+        "data/clean-data/demo/schools.json",
+        "data/sources.json",
+        "theme/**",
+        "web/**"
+      ],
+      "excludeFiles": [
+        "data/row-data/**"
+      ]
+    }
+  }
+}

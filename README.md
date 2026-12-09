@@ -59,6 +59,14 @@ Open `http://127.0.0.1:8000/`. Stop the server with Ctrl+C. On macOS, `bash star
 
 The launcher defaults to evidence mode. For private academic evaluation, explicitly select `run --mode research`. The fictional offline preview at `artifacts/preview.html` is a demonstration, not the real dataset. For container configuration and staging requirements, see the architecture guide.
 
+## Deploying on Vercel
+
+The repository is configured for Vercel's Python runtime and FastAPI detection. Import the repository with its root as the project root and use the default dependency installation. `.python-version` selects Python 3.13, and `vercel.json` checks the committed web build and includes the serving assets and frozen snapshot while excluding raw source data.
+
+Set `SCHOLYTICS_MODE=evidence` in the Vercel project's Production and Preview environment variables before deploying. Evidence mode serves the frozen snapshot without SQLite writes; do not use demo, live, or research mode for a Vercel deployment. Vercel's function filesystem is not persistent, so local SQLite state is not a suitable hosted data store.
+
+After the first preview deployment, verify `/api/health`, `/api/readiness`, and the `/explore`, `/compare`, and `/methodology` pages. A successful deployment is not public-release approval: follow the authorization, licensing, scientific, accessibility, security, and operational requirements in the architecture and security guides.
+
 ## Development and verification
 
 Edit the source under `frontend/`, not the generated files in `web/assets/app.js` and `theme/scholytics.css`. Preserve the manifest order when changing theme modules. For development and testing, install the test dependencies and run the existing quality checks:
