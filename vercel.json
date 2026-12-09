@@ -10,9 +10,7 @@
         "theme/**",
         "web/**"
       ],
-      "excludeFiles": [
-        "data/row-data/**"
-      ]
+      "excludeFiles": "data/row-data/**"
     }
   }
 }
