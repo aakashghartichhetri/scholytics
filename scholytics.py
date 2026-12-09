@@ -18,25 +18,20 @@ def run(args, *, env=None):
 
 
 def dependency_requirements(*, runtime_only=False, research=False):
-    """Select pinned groups from the single requirements.txt source of truth."""
-    groups = {'01': [], '02': [], '03': []}
-    section = None
-    for raw in (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines():
-        line = raw.strip()
-        if line.startswith('# ') and line[2:4] in groups and line[4:7] == ' | ':
-            section = line[2:4]
-        elif line and not line.startswith('#'):
-            if section is None:
-                raise ValueError('Dependency must be inside a numbered requirements section.')
-            groups[section].append(line)
-    if not all(groups.values()):
-        raise ValueError('requirements.txt must contain all three dependency sections.')
-    selected = ['01']
+    """Select pinned dependencies for serving, testing, and research workflows."""
+    def read_requirements(filename):
+        lines = (ROOT / filename).read_text(encoding='utf-8').splitlines()
+        requirements = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith('#')]
+        if not requirements:
+            raise ValueError(f'{filename} must contain at least one dependency.')
+        return requirements
+
+    selected = read_requirements('requirements.txt')
     if not runtime_only:
-        selected.append('02')
+        selected.extend(read_requirements('requirements-test.txt'))
     if research:
-        selected.append('03')
-    return [requirement for group in selected for requirement in groups[group]]
+        selected.extend(read_requirements('requirements-research.txt'))
+    return selected
 
 
 def launch_server(py, mode, host, port):
