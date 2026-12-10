@@ -193,8 +193,14 @@ def test_group_identity_and_compact_home_layout(browser,evidence):
             for card in layout['cards']:
                 outer=card['card']
                 for key in ('heading','desc','link','icon'):
-                    r=card[key];assert r['x']>=outer['x']-.1 and r['right']<=outer['right']+.1 and r['bottom']<=outer['bottom']+.1,(width,key,r,outer)
-                assert card['link']['h']>=44 and card['desc']['y']>=card['heading']['bottom']-.1
+                    r=card[key]
+                    if key=='desc' and width>1150:
+                        assert r['h']==0,(width,key,r)
+                        continue
+                    assert r['x']>=outer['x']-.1 and r['right']<=outer['right']+.1 and r['bottom']<=outer['bottom']+.1,(width,key,r,outer)
+                assert card['link']['h']>=44
+                if width<=1150:
+                    assert card['desc']['y']>=card['heading']['bottom']-.1
                 assert card['link']['y']>=card['desc']['bottom']-.1
                 assert card['icon']['w']==card['icon']['h']==26
             for a in layout['cards']:
