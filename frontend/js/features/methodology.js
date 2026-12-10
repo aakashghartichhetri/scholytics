@@ -50,7 +50,7 @@ async function methodology() {
 <div class="research-principles-grid">\
 <article>\
 <h3>Normalization</h3>\
-<p>Higher adverse-measure indices mean fewer reported events—not proof of lower risk. Missing indicators suppress the composite.</p>\
+<p>Higher adverse-measure indices mean fewer reported events, not proof of lower risk. Missing indicators suppress the composite.</p>\
 </article>\
 <article>\
 <h3>Weighted evidence</h3>\
@@ -58,7 +58,7 @@ async function methodology() {
 </article>\
 <article>\
 <h3>Geographic scope</h3>\
-<p>A 200 m buffer is proximity—not a route or cause. STEM is not scored.</p>\
+<p>A 200 m buffer is proximity, not a route or cause. STEM is not scored.</p>\
 </article>\
 <article>\
 <h3>Comparability</h3>\
@@ -73,13 +73,13 @@ async function methodology() {
 </div>${realMode() ? '<div id="research-summary" class="snapshot-panel">Loading snapshot audit…</div>' : ''}</div>\
 <div class="method-body research-documentation">\
 <section class="panel" aria-labelledby="data-use-title"><h2 id="data-use-title">Privacy and responsible use</h2><p>No account is needed. Shortlists use public school IDs in this browser; searches and addresses aren't saved in browser storage. Address lookup goes to NYC Planning; visible map tiles come from OpenStreetMap. Server retention still needs review before release.</p><p>For official admissions and enrollment information, use <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a>. Scholytics is independent and does not determine eligibility.</p></section>\
-<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Site imagery is AI-generated illustration; it does not depict actual schools or conditions.</p><p>See which schools serve a grade and which nearby conditions are reported. Missing observations invite questions; they do not predict safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
+<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Site imagery is AI-generated illustration, not photographs of identified schools or actual conditions.</p><p>See which schools serve a grade and which nearby conditions are reported. Missing observations invite questions; they do not predict safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
 ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><div class="eyebrow">Reproducible evidence</div><h2 id="evidence-coverage-title">Coverage and data provenance</h2><p>Reporting completeness varies across measures and school sectors. These counts describe the frozen research catalog, not school quality or comparative safety.</p><div id="evidence-coverage" role="region" aria-label="Evidence coverage statistics">Loading coverage information…</div></section>':''}\
 <section class="panel family-language-guide" aria-labelledby="family-language-title"><h2 id="family-language-title">A guide for families</h2><p>Compare like periods. Missing evidence is unknown, not zero; verify current details with the school.</p><details lang="es"><summary>Guía breve en español</summary><p>Busque una escuela por nombre, código postal o dirección. Revise los datos históricos y compare las mismas medidas y los mismos períodos. Un dato faltante no significa que no hubo incidentes. Los colores y los índices no predicen la seguridad de su hijo ni constituyen una clasificación oficial. Confirme los requisitos de admisión, los programas y los servicios con la escuela o en <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">MySchools</a>.</p><p>Esta guía breve está en español; el resto de la interfaz y las fuentes originales están en inglés.</p></details></section>\
 <div class="panel method-explain" id="calculator-section">\
 <div class="eyebrow">Try the model</div>\
 <h2>Explore the scoring model</h2>\
-<p>Adjust six example inputs to see how proposed weights affect the arithmetic—not a school score.</p>\
+<p>Adjust six example inputs to see how proposed weights affect the arithmetic, not a school score.</p>\
 <div class="calculator-workbench"><div class="calculator-inputs"><div id="calculator">${metrics.map((m, i) => `<label class="calc-row">\
 <span>${esc(m)} · ${weights[i]}%</span>\
 <input type="range" data-category="${i}" min="0" max="100" value="80" data-weight="${weights[i]}" aria-label="${esc(m)}"><output>80</output>\

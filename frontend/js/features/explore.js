@@ -178,7 +178,7 @@ function mapScreen() {
 <article class="feature">\
 <div class="eyebrow">Location</div>\
 <h3>Start near home</h3>\
-<p>ZIP search uses the listed postal code. Address search covers 1 km in a straight line—not a travel route.</p>\
+<p>ZIP search uses the listed postal code. Address search covers 1 km in a straight line, not a travel route.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Evidence</div>\

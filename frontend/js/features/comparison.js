@@ -41,11 +41,11 @@ async function compareScreen() {
 <div class="eyebrow">A thoughtful shortlist</div>\
 <h1>Compare schools.<span>Understand the differences.</span>\
 </h1>\
-<p class="muted"><span class="landing-wide-copy">Compare two to four schools across six proposed measures. See missing evidence and prepare questions for a visit.</span><span class="landing-phone-copy">Compare 2–4 schools, check missing evidence and prepare visit questions.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Compare two to four schools across six proposed measures. See missing evidence and prepare questions for a visit.</span><span class="landing-phone-copy">Compare 2-4 schools, check missing evidence and prepare visit questions.</span></p>\
 <div class="action-row landing-actions"><button type="button" data-scroll="picker-form">Build a comparison</button><a class="button secondary" href="#map">Explore maps</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>2–4 schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See reported and missing measures.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Turn observations into questions.</span></div></div></section>\
+<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>2-4 schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See reported and missing measures.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Turn observations into questions.</span></div></div></section>\
 <section id="compare-picker" class="panel compare-picker landing-picker" aria-label="Choose schools">\
 <div class="filmstrip-catalog-head">\
 <h2>Find schools to compare</h2>\
