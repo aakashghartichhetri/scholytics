@@ -41,11 +41,11 @@ async function compareScreen() {
 <div class="eyebrow">A thoughtful shortlist</div>\
 <h1>Compare schools.<span>Understand the differences.</span>\
 </h1>\
-<p class="muted"><span class="landing-wide-copy">Bring two to four schools together. Examine the six evidence measures side by side, identify missing information, and prepare better questions for school visits.</span><span class="landing-phone-copy">Compare two to four schools across six measures, check missing evidence and prepare visit questions.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Compare two to four schools across six proposed measures. See missing evidence and prepare questions for a visit.</span><span class="landing-phone-copy">Compare 2–4 schools, check missing evidence and prepare visit questions.</span></p>\
 <div class="action-row landing-actions"><button type="button" data-scroll="picker-form">Build a comparison</button><a class="button secondary" href="#map">Explore maps</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>Two to four schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See what is reported and what is missing.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Use observations to ask informed questions.</span></div></div></section>\
+<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>2–4 schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See reported and missing measures.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Turn observations into questions.</span></div></div></section>\
 <section id="compare-picker" class="panel compare-picker landing-picker" aria-label="Choose schools">\
 <div class="filmstrip-catalog-head">\
 <h2>Find schools to compare</h2>\
@@ -101,21 +101,21 @@ async function compareScreen() {
 </div>\
 </section>\
 <div class="compare-hero-footer comparison-reading-note">\
-<p><strong>Compare observations, not school rankings.</strong> Six evidence measures help you prepare questions. Reporting periods and missing information matter.</p>\
+<p><strong>Compare observations, not rankings.</strong> Check periods and missing evidence before drawing conclusions.</p>\
 </div>\
 </div>\
 <div id="compare-overview" class="panel">Preparing comparison…</div>\
 <div id="comparison" class="panel" ${chosen.length < 2 ? 'hidden' : ''}>Loading comparison…</div>\
 <section class="compare-resources" aria-label="Preparing for school visits">\
-<div class="comparison-next-chapter"><div class="eyebrow">From evidence to action</div><h2>Take the next step in person.</h2><p>Use your comparison to plan what to verify with each school.</p></div>\
+<div class="comparison-next-chapter"><div class="eyebrow">From evidence to action</div><h2>Take the next step in person.</h2><p>Use your shortlist to guide a school visit.</p></div>\
 <article>\
 <h3>Prepare for your school visit</h3>\
-<p>Take your shortlist to each school. Confirm eligibility, available seats, current programs and support.</p>\
+<p>Confirm eligibility, available seats, programs and support with each school.</p>\
 <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a> · <a href="https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers" target="_blank" rel="noopener noreferrer">Family Welcome Centers</a>\
 </article>\
 <article>\
 <h3>Read the evidence in context</h3>\
-<p>Check reporting periods and denominators. Missing records are unknown, not zero; historical evidence does not guarantee safety.</p>\
+<p>Compare matching periods and denominators. Missing records are unknown, not zero.</p>\
 <a href="#method">Read the research methodology</a>\
 </article>\
 <details class="family-visit-checklist" id="family-visit-checklist">\
@@ -145,19 +145,19 @@ async function compareScreen() {
     let target = $('#comparison');
     loadPicker();
     if (chosen.length < 2) {
-        target.innerHTML = `<p>Choose at least two schools to compare.</p>`;
+        target.innerHTML = `<p>Select at least two schools to see records side by side.</p>`;
         $('#compare-overview').innerHTML = `<div class="compare-welcome">\
 <div class="comparison-intro">\
 <div class="eyebrow">Your evidence workspace</div>\
 <h2>The side-by-side view</h2>\
-<p>Select ${chosen.length === 0 ? 'at least two schools' : 'one more school'} to see their recorded evidence together.</p>\
+<p>Select ${chosen.length === 0 ? 'two schools' : 'one more school'} to compare records.</p>\
 <button type="button" data-open-picker>Choose ${chosen.length === 0 ? 'schools' : 'another school'}</button>\
-<p class="comparison-state-note">${chosen.length} of 2 required schools selected · up to 4 total.</p>\
+<p class="comparison-state-note">${chosen.length} of 2 required · up to 4 total.</p>\
 </div>\
 <div class="comparison-preview" aria-label="Preview of comparison structure, no school data shown">\
-<div class="preview-label">How your comparison will look</div>\
+<div class="preview-label">Comparison preview</div>\
 <div class="preview-matrix"><span>Evidence</span> <strong>School 1</strong> <strong>School 2</strong>${['School information','Reported measures','Reporting periods'].map(label=>`<span>${label}</span> <span class="preview-value">${chosen.length ? "Selected" : "Not selected"}</span> <span class="preview-value">Not selected</span>`).join('')}</div>\
-<p class="preview-caption">Structure preview only. Actual records appear after you select schools.</p>\
+<p class="preview-caption">Actual records appear after selection.</p>\
 </div>\
 </div>`;
         return;
@@ -204,7 +204,7 @@ ${mode === 'evidence' && /^https?:$/.test(location.protocol) ? comparisonSharePa
 </div>\
 <section class="comparison-insights" aria-labelledby="difference-title">\
 <h2 id="difference-title">Understand the differences</h2>\
-<p class="muted">${realMode() ? 'All six evidence measures appear above, including unavailable observations. Not reported means unknown, not zero. Mixed periods, shared lots and differences in exposure limit comparisons; this is not a validated safety ranking.' : 'The weighted contributions explain the arithmetic difference between illustrative scores, not its causes. No recommendation or guarantee of safety is implied.'}</p>${realMode() ? '' : schools.flatMap((a, i) => schools.slice(i + 1).map(b => {
+<p class="muted">${realMode() ? 'All six measures are shown, including missing observations. Mixed periods, shared sites and exposure differences limit comparison; this is not a validated safety ranking.' : 'Weighted contributions show arithmetic, not causes. No recommendation or safety guarantee is implied.'}</p>${realMode() ? '' : schools.flatMap((a, i) => schools.slice(i + 1).map(b => {
             if (a.score == null || b.score == null)
                 return `<article class="notice">\
 <b>${displayEsc(a.name)} and ${displayEsc(b.name)}</b>\

@@ -218,14 +218,14 @@ def test_group_identity_and_compact_home_layout(browser,evidence):
     finally:p.close()
 
 
-@pytest.mark.parametrize('width,height',[(1440,900),(1280,720),(390,844),(320,568),(844,390)])
+@pytest.mark.parametrize('width,height',[(1440,900),(1344,768),(1280,720),(390,844),(320,568),(844,390)])
 def test_landing_screen_boundary(browser,evidence,width,height):
     """The approved content-led opening replaces the retired exact-height contract."""
     p=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
     try:
         mount(p,evidence)
         nav='header nav' if width>1150 else '.mobile-dock'
-        for route,included,following in [('home','.capabilities','.cin-split'),('map','.map-filter-panel','#map-workspace-shell'),('compare','#compare-picker','.catalog-panel'),('method','.research-weights','.research-board')]:
+        for route,included,following in [('home','.capabilities','.cin-split'),('map','.map-filter-panel','#map-workspace-shell'),('compare','#compare-picker','.catalog-panel'),('method','.scene-facts','.research-weights')]:
             if route!='home':
                 p.locator(f'{nav} a[href="#{route}"]').click()
             p.locator(following).wait_for()
@@ -238,8 +238,23 @@ def test_landing_screen_boundary(browser,evidence,width,height):
             assert all(-1<=gap<=24 for gap in bounds['gaps']),(route,width,bounds)
             assert bounds['scroll']<=bounds['client']+1,(route,width,bounds)
             assert bounds['hero']-bounds['copy']<=180,(route,width,bounds)
+            if width>1150 and height==768 and route in ('home','method'):
+                assert bounds['bottom']<=height,(route,width,bounds)
             p.locator(following).scroll_into_view_if_needed()
             assert p.locator(following).is_visible()
+    finally:p.close()
+
+
+@pytest.mark.parametrize(('width','columns'),[(1344,4),(390,2)])
+def test_home_evidence_flow_is_responsive(browser,evidence,width,columns):
+    p=browser.new_page(viewport={'width':width,'height':844},reduced_motion='reduce')
+    try:
+        mount(p,evidence)
+        flow=p.locator('.evidence-flow')
+        expect(flow.locator('li')).to_have_count(4)
+        assert flow.evaluate("e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length")==columns
+        expect(p.locator('#evidence-flow-caption')).to_contain_text('Coverage varies by source')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     finally:p.close()
 
 

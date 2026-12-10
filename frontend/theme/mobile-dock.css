@@ -119,10 +119,10 @@
 
 @media screen and (min-width:351px) and (max-width:520px){
   /* Seven guide links occupy two balanced rows rather than three uneven ones. */
-  .landing-screen .method-contents{display:grid;gap:4px;padding:8px}
-  .landing-screen .method-contents>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
-  .landing-screen .method-contents a{justify-content:center;text-align:center;line-height:1.2;overflow-wrap:anywhere}
-  .landing-screen .method-contents a:last-child:nth-child(7){grid-column:span 2}
+  .method-stage>.research-weights .method-contents{display:grid;gap:4px;padding:8px}
+  .method-stage>.research-weights .method-contents>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
+  .method-stage>.research-weights .method-contents a{justify-content:center;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+  .method-stage>.research-weights .method-contents a:last-child:nth-child(7){grid-column:span 2}
   .landing-screen .landing-method{padding-block:12px}
 }
 
@@ -155,9 +155,9 @@
   .home-evidence-band .source-strip .snapshot-context{flex-basis:100%;line-height:1.35}
   .home-evidence-band .cin-stats{gap:0;padding:4px 10px}
   .home-evidence-band .cin-stats>div{padding:8px 6px}
-  .home-screen .capabilities .cap-heading h2{font-size:20px}
-  .home-screen .capabilities .cap-card h3{font-size:15px;overflow-wrap:normal}
-  .home-screen .capabilities .cap-card{padding:9px;gap:5px}
+  .home-capabilities .cap-heading h2{font-size:20px}
+  .home-capabilities .cap-card h3{font-size:15px;overflow-wrap:normal}
+  .home-capabilities .cap-card{padding:9px;gap:5px}
   .landing-screen #filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .landing-screen #filters .map-search-control{grid-column:1/-1}
   .landing-screen #filters .filter-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -169,11 +169,11 @@
   .landing-picker .picker-slot{min-height:68px}
   .landing-picker .compare-picker-footer{gap:6px}
   .landing-picker .compare-picker-footer button{width:100%}
-  .landing-screen .research-weights .method-contents>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;width:100%}
-  .landing-screen .research-weights .method-contents a{grid-column:auto;text-align:left;justify-content:flex-start;min-height:44px;overflow-wrap:normal}
-  .landing-screen .research-weights .method-contents>div:has(a:nth-child(7)) a:nth-child(n+4){grid-column:auto}
-  .landing-screen .research-weights .method-contents>div:has(a:nth-child(7)) a:last-child:nth-child(7){grid-column:1/-1}
-  .landing-screen .research-weights .method-weights{gap:8px 12px}
+  .method-stage>.research-weights .method-contents>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;width:100%}
+  .method-stage>.research-weights .method-contents a{grid-column:auto;text-align:left;justify-content:flex-start;min-height:44px;overflow-wrap:normal}
+  .method-stage>.research-weights .method-contents>div:has(a:nth-child(7)) a:nth-child(n+4){grid-column:auto}
+  .method-stage>.research-weights .method-contents>div:has(a:nth-child(7)) a:last-child:nth-child(7){grid-column:1/-1}
+  .method-stage>.research-weights .method-weights{gap:8px 12px}
 }
 
 @media screen and (max-width:350px){.landing-screen{--phone-hero-height:362px}}

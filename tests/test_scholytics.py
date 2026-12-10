@@ -2431,12 +2431,19 @@ class TestExpandedCovers:
         page.on('pageerror',lambda error:errors.append(str(error)))
         try:
             mount(page,editorial_client)
+            home_header_height = page.locator('header').bounding_box()['height']
+            nav_selector = 'header nav' if width > 1150 else '.mobile-dock'
+            nav_style = page.locator('header nav a').first.evaluate('''e=>({
+                fontSize:getComputedStyle(e).fontSize,
+                fontWeight:getComputedStyle(e).fontWeight
+            })''')
+            assert nav_style == {'fontSize':'16px','fontWeight':'700'}
             for route,banner,copy in [('map','.map-stage > .stage-heading','.stage-heading > div'),('compare','.filmstrip-banner','.compare-hero-copy'),('method','.research-banner','.research-intro')]:
-                click_header_link(page,f'nav a[href="#{route}"]')
+                click_header_link(page,f'{nav_selector} a[href="#{route}"]')
                 expect(page.locator(RESEARCH_READY[route]).first).to_be_visible()
                 page.wait_for_function("Math.abs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--masthead-height'))-document.querySelector('header').getBoundingClientRect().height)<.1")
                 header = page.locator('header').bounding_box()
-                assert header['height'] == pytest.approx(69.3 if width>1180 else 64.05,abs=.1)
+                assert header['height'] == pytest.approx(home_header_height,abs=.1)
                 assert page.evaluate("Math.abs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))-document.querySelector('header').getBoundingClientRect().height)<.1")
                 if width>1180:
                     share = page.locator(banner).evaluate('''(el,sel)=>{const cs=getComputedStyle(el);const available=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);return el.querySelector(sel).getBoundingClientRect().width/available} ''',copy)
