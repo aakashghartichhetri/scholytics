@@ -100,11 +100,11 @@ function mapScreen() {
 <div class="eyebrow">The city as your classroom</div>\
 <h1>Explore maps.<span>New York City school evidence.</span>\
 </h1>\
-<p class="muted"><span class="landing-wide-copy">Find schools by name, ZIP or address. Filter by grade, borough or school type, explore source-linked neighborhood evidence, and build a shortlist. Confirm enrollment eligibility with official sources.</span><span class="landing-phone-copy">Find and filter NYC schools, review nearby evidence and build a shortlist. Confirm eligibility with official sources.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Search NYC schools, explore nearby evidence and build a shortlist. Confirm current eligibility with official sources.</span><span class="landing-phone-copy">Find schools, review nearby evidence and build a shortlist. Verify eligibility with official sources.</span></p>\
 <div class="map-landing-actions"><a class="button" href="#filters" data-scroll="filters">Start exploring</a> <a class="button secondary" href="#compare">Compare selected schools</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Map workspace overview"><div>${homeIcon('school')}<div><strong>Find schools</strong> <span>Search and filter across all five boroughs.</span></div></div><div>${homeIcon('radius')}<div><strong>Explore local evidence</strong> <span>Study areas, school records and reporting coverage.</span></div></div><div>${homeIcon('compare')}<div><strong>Build a shortlist</strong> <span>Select up to four schools for comparison.</span></div></div></section>\
+<section class="landing-summary" aria-label="Map workspace overview"><div>${homeIcon('school')}<div><strong>Find schools</strong> <span>Search across all five boroughs.</span></div></div><div>${homeIcon('radius')}<div><strong>Explore evidence</strong> <span>Review records, coverage and context.</span></div></div><div>${homeIcon('compare')}<div><strong>Build a shortlist</strong> <span>Compare up to four schools.</span></div></div></section>\
 <section class="map-filter-panel" aria-labelledby="map-filter-title">\
 <div class="map-filter-head">\
 <h2 id="map-filter-title">Refine your search</h2>\
@@ -177,18 +177,18 @@ function mapScreen() {
 <div class="map-guide-intro"><div class="eyebrow">Geography is context</div><h2>Read the map with confidence.</h2><p>Use locations to find possibilities, and observations to ask better questions.</p></div>\
 <article class="feature">\
 <div class="eyebrow">Location</div>\
-<h3>Start with where you live</h3>\
-<p>ZIP search uses the school's listed postal code. Address search covers a one-kilometer straight-line radius. Confirm school zones and travel routes separately.</p>\
+<h3>Start near home</h3>\
+<p>ZIP search uses the listed postal code. Address search covers 1 km in a straight line, not a travel route.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Evidence</div>\
-<h3>Understand the map</h3>\
-<p>Marker colors show relative indices, not predicted safety. Clusters count schools; the crash layer counts reported events with usable locations.</p>\
+<h3>Read the map</h3>\
+<p>Colors show relative indices, not predicted safety. Clusters count schools; crash cells count reported events.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Next step</div>\
-<h3>Build your shortlist</h3>\
-<p>Open a school to read its records. Add options to Compare Schools, then confirm admission, travel and programs with official school sources.</p>\
+<h3>Build a shortlist</h3>\
+<p>Compare school records, then verify admissions, travel and programs with official sources.</p>\
 <a href="#method">Review methodology</a>\
 </article>\
 </section>\

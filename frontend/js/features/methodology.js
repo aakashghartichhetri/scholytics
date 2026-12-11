@@ -9,7 +9,7 @@ async function methodology() {
 <div class="research-intro landing-copy">\
 <div class="eyebrow">The research behind the records</div>\
 <h1>Methodology &amp; Sources<span>Evidence, explained.</span></h1>\
-<p class="muted"><span class="landing-wide-copy">Follow the evidence from public records to six proposed measures. Understand source coverage, reporting periods, the geographic study area, how the model works and where its conclusions must stop.</span><span class="landing-phone-copy">Explore six proposed measures, their public sources, reporting periods, study area and research limitations.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Follow public records into six proposed measures. Review source coverage, periods and limitations.</span><span class="landing-phone-copy">Explore six proposed measures, sources, periods and limitations.</span></p>\
 <div class="research-banner-actions">\
 <a class="button secondary" href="#sources" data-scroll="source-summary">View source status</a>\
 <button class="secondary" data-scroll="calculator-section">Explore the model</button>\
@@ -20,7 +20,7 @@ async function methodology() {
 <div>${homeIcon('source')}<div><strong>6</strong> <span>Proposed evidence measures</span></div></div>\
 <div>${homeIcon('radius')}<div><strong>200 m</strong> <span>Geographic traffic buffer</span></div></div>\
 <div>${homeIcon('people')}<div><strong>Group study</strong> <span>Independent research · not a public safety ranking</span></div></div>\
-</div>\
+</div></div>\
 <article class="panel research-weights"><nav class="method-contents" aria-label="Methodology contents"><strong>Research guide</strong><div><a href="#method/research-questions">Purpose &amp; scope</a> <a href="#method/calculator-section">Scoring model</a> <a href="#method/indicator-guide">Indicators</a> <a href="#method/research-limitations">Limitations</a>${realMode()?'<a href="#method/evidence-coverage-title">Evidence coverage</a>':''}<a href="#method/data-pipeline-title">Data governance</a> <a href="#method/source-heading">Source directory</a></div></nav>\
 <div class="research-section-head">\
 <div>\
@@ -43,26 +43,26 @@ async function methodology() {
 </div>\
 </div>`).join('')}</div>\
 </article>\
-</div><div class="feature-grid research-board">\
+<div class="feature-grid research-board">\
 <article class="panel research-principles">\
 <div class="eyebrow">Interpretation</div>\
 <h2>How indices work</h2>\
 <div class="research-principles-grid">\
 <article>\
 <h3>Normalization</h3>\
-<p>Citywide midrank percentiles normalize adverse measures: higher values mean fewer observed events, not proof of lower risk. Guardian agreement uses its reported positive percentage. Missing indicators suppress the composite.</p>\
+<p>Higher adverse-measure indices mean fewer reported events, not proof of lower risk. Missing indicators suppress the composite.</p>\
 </article>\
 <article>\
 <h3>Weighted evidence</h3>\
-<p>Six normalized measures form the weighted research index. Exposure, normalization and reporting bias require independent validation. Evidence mode omits the composite.</p>\
+<p>Six proposed measures form a weighted index. Exposure, normalization and reporting bias still need independent validation.</p>\
 </article>\
 <article>\
 <h3>Geographic scope</h3>\
-<p>A 200-meter buffer measures geographic proximity, not walking distance or causal risk. STEM is not scored.</p>\
+<p>A 200 m buffer is proximity, not a route or cause. STEM is not scored.</p>\
 </article>\
 <article>\
 <h3>Comparability</h3>\
-<p>Compare records only when reporting periods, survey instruments and denominators are compatible.</p>\
+<p>Compare matching periods, survey instruments and denominators.</p>\
 </article>\
 </div>\
 <details id="research-limitations">\
@@ -72,14 +72,14 @@ async function methodology() {
 </article>\
 </div>${realMode() ? '<div id="research-summary" class="snapshot-panel">Loading snapshot audit…</div>' : ''}</div>\
 <div class="method-body research-documentation">\
-<section class="panel" aria-labelledby="data-use-title"><h2 id="data-use-title">Privacy and responsible use</h2><p>No account is needed. Your shortlist contains public school identifiers stored on this browser. Clear it on Compare Schools. Search and address text are not saved by Scholytics in browser storage. A consented address lookup sends the entered address to NYC Planning; visible street tiles are requested from OpenStreetMap. The hosting operator must review server retention before public release.</p><p>For official admissions and enrollment information, use <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a>. Scholytics is independent and does not determine eligibility.</p></section>\
-<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Image attribution: the site’s educational illustrations, including the four distinct landing-page scenes and everyday family and school scenarios, were AI-generated to depict generic school and research environments. They are not photographs of identified schools or evidence of actual conditions.</p><p>Which schools serve the intended grade? Which historical conditions are reported for each school and its 200-meter study area? Where do reporting periods, available observations and missing measures differ? These are exploratory questions, not predictions of individual safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
+<section class="panel" aria-labelledby="data-use-title"><h2 id="data-use-title">Privacy and responsible use</h2><p>No account is needed. Shortlists use public school IDs in this browser; searches and addresses aren't saved in browser storage. Address lookup goes to NYC Planning; visible map tiles come from OpenStreetMap. Server retention still needs review before release.</p><p>For official admissions and enrollment information, use <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a>. Scholytics is independent and does not determine eligibility.</p></section>\
+<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Site imagery is AI-generated illustration, not photographs of identified schools or actual conditions.</p><p>See which schools serve a grade and which nearby conditions are reported. Missing observations invite questions; they do not predict safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
 ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><div class="eyebrow">Reproducible evidence</div><h2 id="evidence-coverage-title">Coverage and data provenance</h2><p>Reporting completeness varies across measures and school sectors. These counts describe the frozen research catalog, not school quality or comparative safety.</p><div id="evidence-coverage" role="region" aria-label="Evidence coverage statistics">Loading coverage information…</div></section>':''}\
-<section class="panel family-language-guide" aria-labelledby="family-language-title"><h2 id="family-language-title">A guide for families</h2><p>Search for a school, review what is reported, compare like with like and verify admissions with the school. Missing evidence is unknown, not zero.</p><details lang="es"><summary>Guía breve en español</summary><p>Busque una escuela por nombre, código postal o dirección. Revise los datos históricos y compare las mismas medidas y los mismos períodos. Un dato faltante no significa que no hubo incidentes. Los colores y los índices no predicen la seguridad de su hijo ni constituyen una clasificación oficial. Confirme los requisitos de admisión, los programas y los servicios con la escuela o en <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">MySchools</a>.</p><p>Esta guía breve está en español; el resto de la interfaz y las fuentes originales están en inglés.</p></details></section>\
+<section class="panel family-language-guide" aria-labelledby="family-language-title"><h2 id="family-language-title">A guide for families</h2><p>Compare like periods. Missing evidence is unknown, not zero; verify current details with the school.</p><details lang="es"><summary>Guía breve en español</summary><p>Busque una escuela por nombre, código postal o dirección. Revise los datos históricos y compare las mismas medidas y los mismos períodos. Un dato faltante no significa que no hubo incidentes. Los colores y los índices no predicen la seguridad de su hijo ni constituyen una clasificación oficial. Confirme los requisitos de admisión, los programas y los servicios con la escuela o en <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">MySchools</a>.</p><p>Esta guía breve está en español; el resto de la interfaz y las fuentes originales están en inglés.</p></details></section>\
 <div class="panel method-explain" id="calculator-section">\
 <div class="eyebrow">Try the model</div>\
 <h2>Explore the scoring model</h2>\
-<p>Move the sliders to see how the six fixed weights combine into a total. This is an illustrative calculation, not school data.</p>\
+<p>Adjust six example inputs to see how proposed weights affect the arithmetic, not a school score.</p>\
 <div class="calculator-workbench"><div class="calculator-inputs"><div id="calculator">${metrics.map((m, i) => `<label class="calc-row">\
 <span>${esc(m)} · ${weights[i]}%</span>\
 <input type="range" data-category="${i}" min="0" max="100" value="80" data-weight="${weights[i]}" aria-label="${esc(m)}"><output>80</output>\
@@ -89,7 +89,7 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 </div>\
 <div class="calculator-controls"><button type="button" class="secondary" id="calculator-reset">Reset to 80</button><span>All inputs range from 0 to 100.</span></div>\
 </div>\
-<aside class="contribution-figure" aria-labelledby="contribution-title"><div class="eyebrow">Live arithmetic</div><h3 id="contribution-title">Weighted contributions</h3><p>Each filled bar represents the points contributed out of that measure’s maximum weight.</p><div id="contribution-bars">${metrics.map((m,i)=>`<div class="contribution-row"><div><span>${esc(m)}</span> <strong data-contribution-value="${i}">${(weights[i]*.8).toFixed(1)} / ${weights[i]}</strong></div><div class="contribution-track" aria-hidden="true"><i data-contribution-bar="${i}" style="width:80%"></i></div></div>`).join('')}</div><p class="contribution-note">Illustrative inputs only. This instrument does not score real schools.</p></aside>\
+<aside class="contribution-figure" aria-labelledby="contribution-title"><div class="eyebrow">Live arithmetic</div><h3 id="contribution-title">Weighted contributions</h3><p>Each bar shows points contributed toward its maximum weight.</p><div id="contribution-bars">${metrics.map((m,i)=>`<div class="contribution-row"><div><span>${esc(m)}</span> <strong data-contribution-value="${i}">${(weights[i]*.8).toFixed(1)} / ${weights[i]}</strong></div><div class="contribution-track" aria-hidden="true"><i data-contribution-bar="${i}" style="width:80%"></i></div></div>`).join('')}</div><p class="contribution-note">Illustrative inputs only; not real school data.</p></aside>\
 </div></div>\
 <section class="panel indicator-section" aria-labelledby="indicator-guide">\
 <div class="eyebrow">Measure by measure</div>\
@@ -124,17 +124,17 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 <article class="step">\
 <b>01</b>\
 <h3>Acquire</h3>\
-<p>Record publisher, period, checksum and row counts.</p>\
+<p>Log publisher, period and row count.</p>\
 </article>\
 <article class="step">\
 <b>02</b>\
 <h3>Reconcile</h3>\
-<p>Match school-year IDs, shared facilities and duplicate records.</p>\
+<p>Match school IDs; flag shared sites.</p>\
 </article>\
 <article class="step">\
 <b>03</b>\
 <h3>Validate</h3>\
-<p>Review coverage, exposure, uncertainty and bias.</p>\
+<p>Review coverage, exposure and bias.</p>\
 </article>\
 </div>\
 <details>\
@@ -157,15 +157,15 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 <section class="panel method-sources" aria-labelledby="source-heading">\
 <div class="eyebrow">Trace the evidence</div>\
 <h2 id="source-heading">Official source directory</h2>\
-<p class="muted">Trace information back to official publishers. A listed source does not establish acquisition, normalization or independent validation.</p>\
+<p class="muted">Find each measure's publisher and reporting period. A listing does not prove acquisition or validation.</p>\
 <div class="notice" id="source-summary" role="status">Checking acquisition receipts…</div>\
 <div class="source-directory-caption">\
 <span>Publisher records</span> \
-<span>Read acquisition context, reporting periods and limitations.</span>\
+<span>Search by publisher or measure.</span>\
 </div>\
 <details class="source-directory"><summary>Browse publisher records</summary><div class="source-search-tools"><label for="source-query">Find a publisher or measure</label><input id="source-query" type="search" placeholder="Search sources, e.g. traffic" maxlength="120"><p id="source-match-count" role="status">Loading source inventory…</p></div><div class="source-scroll" id="sources" role="region" aria-label="Official source directory">Loading source inventory…</div></details>\
 </section>\
-<section class="panel research-practice"><div class="eyebrow">Research into practice</div><h2>Use evidence to ask better questions.</h2><p>Review reporting periods, recognize unknowns and verify current school information directly. The research does not establish guaranteed safety, causal risk or a validated public ranking.</p><div class="next-step-actions"><a class="button" href="#map">Explore schools</a> <a class="button secondary" href="#compare">Compare schools</a></div></section>\
+<section class="panel research-practice"><div class="eyebrow">Research into practice</div><h2>Use evidence to ask better questions.</h2><p>Check periods and unknowns, then verify current details with the school. This is not a safety prediction or validated ranking.</p><div class="next-step-actions"><a class="button" href="#map">Explore schools</a> <a class="button secondary" href="#compare">Compare schools</a></div></section>\
 </div>\
 </section>`;
     try {

@@ -19,6 +19,11 @@ def test_generated_preview_and_bundles_are_current():
     assert build_web.build(check=True) == 0
 
 
+def test_demo_disclosure_banner_is_not_rendered():
+    assert b'demo-disclosure' not in build_web.assemble()['web/assets/app.js']
+    assert b'class="demo-disclosure"' not in (ROOT / 'artifacts/preview.html').read_bytes()
+
+
 @pytest.fixture
 def frontend_copy(tmp_path):
     shutil.copytree(ROOT / 'frontend', tmp_path / 'frontend')

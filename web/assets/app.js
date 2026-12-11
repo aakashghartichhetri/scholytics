@@ -156,13 +156,28 @@ function setupNavigation() {
         if (count) link.append(count);
     }
     const compact = matchMedia('(max-width: 1150px)');
+    let lastFocusedNavigationLink = null;
+    document.addEventListener('focusin', event => {
+        const target = event.target;
+        const link = target instanceof Element ? target.closest('a') : null;
+        if (link && (nav.contains(link) || dock.contains(link))) {
+            lastFocusedNavigationLink = link;
+        } else if (target !== document.body) {
+            lastFocusedNavigationLink = null;
+        }
+    });
     // Transfer keyboard focus when a viewport resize swaps navigation landmarks.
     function syncNavigation() {
         const from = compact.matches ? nav : dock;
         const to = compact.matches ? dock : nav;
         const focused = document.activeElement;
-        if (from.contains(focused)) {
-            const href = focused.closest('a')?.getAttribute('href');
+        const sourceLink = from.contains(focused)
+            ? focused.closest('a')
+            : focused === document.body && from.contains(lastFocusedNavigationLink)
+                ? lastFocusedNavigationLink
+                : null;
+        if (sourceLink) {
+            const href = sourceLink.getAttribute('href');
             ([...to.querySelectorAll('a')].find(a => a.getAttribute('href') === href) || to.querySelector('a[aria-current=page]') || to.querySelector('a'))?.focus({preventScroll:true});
         }
     }
@@ -344,18 +359,19 @@ function compareButton(s) {
 // Reference-derived cinematic educational landing. All links enter the four approved screens.
 const homeIcon = (kind) => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${({map:'<path d="m3 6 9-3 8 3 9-3v23l-9 3-8-3-9 3zM12 3v23M20 6v23"/><circle cx="20" cy="15" r="3"/>',school:'<path d="M4 28V12l12-8 12 8v16M1 28h30M13 28v-8h6v8M9 14v3m14-3v3"/>',compare:'<path d="M3 28h26M6 24v-9h5v9m3 0V5h5v19m3 0V11h5v13"/>',source:'<path d="M8 3h13l6 6v20H8zM21 3v7h6M12 15h11M12 20h11M12 25h7"/>',collision:'<path d="M5 15l3-7h16l3 7M4 15h24v10H4zM7 25v3m18-3v3M8 19h3m10 0h3M16 15v-4"/>',radius:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4"/>',pedestrian:'<circle cx="17" cy="5" r="3"/><path d="m16 10-5 7-5 2m10-9 5 7 5 1m-10-6-2 9-5 8m5-8 7 8"/>',people:'<circle cx="16" cy="9" r="5"/><path d="M6 27v-4a10 10 0 0 1 20 0v4M3 8a4 4 0 0 1 5-4m21 4a4 4 0 0 0-5-4"/>'})[kind] || ''}</svg>`;
 function home() {
-    const caps=[['map','Geographic intelligence','Locate schools and review nearby conditions before a visit.','map','Explore maps'],['school','School research','Review records, reporting dates and missing evidence.','map','Find schools'],['compare','Comparative analysis','Compare up to four schools and prepare visit questions.','compare','Compare schools'],['source','Research methodology','Understand the six measures, their sources and limitations.','method','Review sources']];
-    const themes=[['/assets/case-pedestrian.webp','Pedestrian conditions','child','Review reported injuries and fatalities among pedestrians under 18. Ask about supervised crossings.'],['/assets/case-school.webp','School environment','incidents','Review reported incident categories. Ask how the school addresses concerns.'],['/assets/case-traffic.webp','Traffic conditions','traffic','Review historical collisions within 200 m. Discuss arrival and dismissal routines.'],['/assets/case-family.webp','Research evidence','survey','Review guardian safety survey responses and their reporting coverage.']];
-    const stages=[['Discover','Find schools by name, ZIP or borough.','map'],['Explore','See geographic context.','map'],['Understand','Read evidence and limitations.','method'],['Compare','Examine a shortlist.','compare'],['Decide','Verify current information with schools.','compare']];
+    const caps=[['map','Location and surroundings','Search schools and review nearby conditions.','map','Explore maps'],['school','Evidence and periods','See reported records, dates and gaps.','map','Find schools'],['compare','Side-by-side comparison','Compare up to four school records.','compare','Compare schools'],['source','Sources and limitations','Trace measures, publishers and caveats.','method','Review sources']];
+    const themes=[['/assets/case-pedestrian.webp','Pedestrian conditions','child','Reported youth pedestrian injuries and fatalities.'],['/assets/case-school.webp','School environment','incidents','Reported school incident categories.'],['/assets/case-traffic.webp','Traffic conditions','traffic','Historical collisions within 200 m.'],['/assets/case-family.webp','Research evidence','survey','Guardian survey responses and coverage.']];
+    const stages=[['Discover','Search by name, ZIP or borough.','map'],['Explore','Review school and neighborhood context.','map'],['Understand','Check sources, periods and gaps.','method'],['Compare','Read records side by side.','compare'],['Verify','Confirm current details with schools.','compare']];
     const n=catalogTotal.toLocaleString();
-    main.innerHTML=`<div class="landing-screen home-screen"><section class="cin-hero landing-hero landing-home" style="--landing-image:url('/assets/landing-home.webp')"><div class="cin-hero-inner"><div class="cin-hero-copy landing-copy"><div class="cin-tag"><span class="landing-wide-copy">GROUP PROJECT · SOURCE-LINKED · NYC</span><span class="landing-phone-copy">NYC · GROUP PROJECT</span></div><h1>Understand schools.<br>Explore with <em>confidence.</em></h1><p>${mode==='demo'?'Explore fictional demonstration records and practice school comparisons.':'<span class="landing-wide-copy">Explore New York City schools through historical research, geographic conditions and meaningful comparisons to help families make informed educational decisions.</span><span class="landing-phone-copy">Explore NYC school records, neighborhood evidence and comparisons to inform your family’s decisions.</span>'}</p><div class="action-row"><a class="button" href="#map">Explore maps</a> <a class="button secondary" href="#compare">Compare schools</a></div></div></div></section>
+    main.innerHTML=`<div class="landing-screen home-screen"><section class="cin-hero landing-hero landing-home" style="--landing-image:url('/assets/landing-home.webp')"><div class="cin-hero-inner"><div class="cin-hero-copy landing-copy"><div class="cin-tag"><span class="landing-wide-copy">GROUP PROJECT · SOURCE-LINKED · NYC</span><span class="landing-phone-copy">NYC · GROUP PROJECT</span></div><h1>Understand schools.<br>Explore with <em>confidence.</em></h1><p>${mode==='demo'?'Explore fictional demonstration records and practice school comparisons.':'<span class="landing-wide-copy">Explore NYC school records, neighborhood context and meaningful comparisons.</span><span class="landing-phone-copy">Explore NYC school records, neighborhood evidence and comparisons.</span>'}</p><div class="action-row"><a class="button" href="#map">Explore maps</a> <a class="button secondary" href="#compare">Compare schools</a></div></div></div></section>
 <div class="home-evidence-band"><section class="source-strip" aria-label="Research source publishers"><a href="#method/source-heading">Source publishers</a> <span>NYC Public Schools</span> <span>NYPD</span> <span>NYSED</span> <span>NYC Health</span> <span>NCES</span> <span class="snapshot-context">${realMode()?'Historical snapshot · <a href="#method/research-questions">reporting periods vary by measure</a>':'Publisher directory · not live data'}</span></section>
 <section class="cin-stats" aria-label="Research snapshot">${[['school',n,realMode()?'Mapped schools':'Catalog records'],[realMode()?'collision':'map',realMode()?'Loading':'5',realMode()?'Reported collisions · 2023-25':'NYC boroughs'],['source','6','Research measures'],['radius','200 m','Traffic study radius'],[realMode()?'pedestrian':'school',realMode()?'Loading':'K-8',realMode()?'Pedestrian records · 2023-25':'Grade scope']].map(([ic,v,l],i)=>`<div>${homeIcon(ic)}<div><strong data-stat-slot="${i}">${v}</strong> <span>${l}</span></div></div>`).join('')}</section></div>
-<section class="cin-section capabilities panel"><div class="cap-intro"><div class="cap-heading"><div class="eyebrow">Built around evidence</div><h2>Research beyond the surface.</h2></div><p>We bring school records, geographic research and transparent methods together to make complex information easier to understand.</p><a class="button secondary" href="#method">Discover the method</a></div><div class="cap-cards">${caps.map(([icon,title,desc,route,action])=>`<article class="cap-card"><div class="cap-card-heading">${homeIcon(icon)}<h3>${title}</h3></div><p>${desc}</p><a href="#${route}">${action}</a></article>`).join('')}</div></section></div>
-<section class="cin-split"><figure><img src="/assets/city-learning.webp" alt="Illustrative elevated view of a New York City educational neighborhood at blue hour" width="576" height="419" loading="lazy"></figure><div class="split-copy"><div class="eyebrow">Geographic intelligence</div><h2>Explore the school and its surroundings.</h2><p>Use the map to review a school and its surrounding area before a visit. Explore historical evidence, check reporting periods and discuss current conditions with the school. No map color guarantees safety or danger.</p><div class="check-grid">${['Child pedestrian safety','School incidents','Cafeteria inspections','Traffic collisions','Environmental conditions','Perceived safety'].map(m=>`<span><i aria-hidden="true">◎</i>${m}</span>`).join('')}</div><a class="button secondary" href="#map">Explore geographic research</a></div></section>
-<section class="cin-section themes"><div class="section-line"><h2>Research perspectives</h2><a href="#map">View all evidence</a></div><div class="theme-grid">${themes.map(([file,title,key,desc])=>`<a class="theme-card" href="#map/measure/${key}"><img src="${file}" alt="" loading="lazy" width="824" height="464"><div><h3>${title}</h3><p>${desc}</p></div></a>`).join('')}</div></section>
-<section class="cin-section process"><h2>Our research journey</h2><div class="process-line">${stages.map(([title,desc,route])=>`<a href="#${route}"><span class="process-node" aria-hidden="true"></span><h3>${title}</h3><p>${desc}</p></a>`).join('')}</div></section>
-<section class="cin-section final-action"><div><div class="eyebrow">Information for families</div><h2>Better information. More informed decisions.</h2><p>Build a school shortlist, review available records together and prepare questions for visits. Verify current information directly with each school. Missing evidence does not mean zero risk.</p><div class="action-row"><a class="button" href="#map">Start exploring</a> <a class="button secondary" href="#compare">Compare schools</a></div></div><figure class="family-use-photo"><img src="/assets/landing-compare.webp" width="834" height="469" alt="Illustrative scene of two adults reviewing school information together" loading="lazy"></figure></section>`;
+<section class="cin-section capabilities panel home-capabilities"><div class="cap-intro"><div class="cap-heading"><div class="eyebrow">Built around evidence</div><h2>What Scholytics helps you do</h2></div><p>Search schools, review evidence and compare what is reported.</p><a class="button secondary" href="#method">Discover the method</a></div><div class="cap-cards">${caps.map(([icon,title,desc,route,action])=>`<article class="cap-card"><div class="cap-card-heading">${homeIcon(icon)}<h3>${title}</h3></div><p>${desc}</p><a href="#${route}">${action}</a></article>`).join('')}</div></section>
+ </div>
+<section class="cin-split evidence-story"><figure class="evidence-flow-figure" aria-labelledby="evidence-flow-caption"><ol class="evidence-flow"><li><span>01</span><strong>Public records</strong><small>Publisher · period</small></li><li><span>02</span><strong>Match context</strong><small>School · location</small></li><li><span>03</span><strong>Check coverage</strong><small>Reported · missing</small></li><li><span>04</span><strong>Explore</strong><small>Map · compare</small></li></ol><figcaption id="evidence-flow-caption">A research workflow, not a validated safety ranking. Coverage varies by source.</figcaption></figure><div class="split-copy"><div class="eyebrow">Why Scholytics</div><h2>School evidence is spread across sources and years.</h2><p>Scholytics brings historical records and neighborhood context into one research view. See what is reported and what is missing; neither is a safety verdict.</p><div class="action-row"><a class="button" href="#map">Explore the evidence</a> <a class="button secondary" href="#method">See the method</a></div></div></section>
+<section class="cin-section themes"><div class="section-line"><h2>What the measures cover</h2><a href="#map">Explore the evidence</a></div><div class="theme-grid">${themes.map(([file,title,key,desc])=>`<a class="theme-card" href="#map/measure/${key}"><img src="${file}" alt="" loading="lazy" width="824" height="464"><div><h3>${title}</h3><p>${desc}</p></div></a>`).join('')}</div></section>
+<section class="cin-section process"><h2>From search to school visit</h2><div class="process-line">${stages.map(([title,desc,route])=>`<a href="#${route}"><span class="process-node" aria-hidden="true"></span><h3>${title}</h3><p>${desc}</p></a>`).join('')}</div></section>
+<section class="cin-section final-action"><div><div class="eyebrow">Information for families</div><h2>Build a shortlist. Ask better questions.</h2><p>Explore historical records, then confirm current details with each school.</p><div class="action-row"><a class="button" href="#map">Start exploring</a> <a class="button secondary" href="#compare">Compare schools</a></div></div><figure class="family-use-photo"><img src="/assets/landing-compare.webp" width="834" height="469" alt="Illustrative scene of two adults reviewing school information together" loading="lazy"></figure></section>`;
     if (realMode()) {
         const e = epoch;
         api('research-summary').then(({audit}) => {
@@ -561,11 +577,11 @@ function mapScreen() {
 <div class="eyebrow">The city as your classroom</div>\
 <h1>Explore maps.<span>New York City school evidence.</span>\
 </h1>\
-<p class="muted"><span class="landing-wide-copy">Find schools by name, ZIP or address. Filter by grade, borough or school type, explore source-linked neighborhood evidence, and build a shortlist. Confirm enrollment eligibility with official sources.</span><span class="landing-phone-copy">Find and filter NYC schools, review nearby evidence and build a shortlist. Confirm eligibility with official sources.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Search NYC schools, explore nearby evidence and build a shortlist. Confirm current eligibility with official sources.</span><span class="landing-phone-copy">Find schools, review nearby evidence and build a shortlist. Verify eligibility with official sources.</span></p>\
 <div class="map-landing-actions"><a class="button" href="#filters" data-scroll="filters">Start exploring</a> <a class="button secondary" href="#compare">Compare selected schools</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Map workspace overview"><div>${homeIcon('school')}<div><strong>Find schools</strong> <span>Search and filter across all five boroughs.</span></div></div><div>${homeIcon('radius')}<div><strong>Explore local evidence</strong> <span>Study areas, school records and reporting coverage.</span></div></div><div>${homeIcon('compare')}<div><strong>Build a shortlist</strong> <span>Select up to four schools for comparison.</span></div></div></section>\
+<section class="landing-summary" aria-label="Map workspace overview"><div>${homeIcon('school')}<div><strong>Find schools</strong> <span>Search across all five boroughs.</span></div></div><div>${homeIcon('radius')}<div><strong>Explore evidence</strong> <span>Review records, coverage and context.</span></div></div><div>${homeIcon('compare')}<div><strong>Build a shortlist</strong> <span>Compare up to four schools.</span></div></div></section>\
 <section class="map-filter-panel" aria-labelledby="map-filter-title">\
 <div class="map-filter-head">\
 <h2 id="map-filter-title">Refine your search</h2>\
@@ -638,18 +654,18 @@ function mapScreen() {
 <div class="map-guide-intro"><div class="eyebrow">Geography is context</div><h2>Read the map with confidence.</h2><p>Use locations to find possibilities, and observations to ask better questions.</p></div>\
 <article class="feature">\
 <div class="eyebrow">Location</div>\
-<h3>Start with where you live</h3>\
-<p>ZIP search uses the school's listed postal code. Address search covers a one-kilometer straight-line radius. Confirm school zones and travel routes separately.</p>\
+<h3>Start near home</h3>\
+<p>ZIP search uses the listed postal code. Address search covers 1 km in a straight line, not a travel route.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Evidence</div>\
-<h3>Understand the map</h3>\
-<p>Marker colors show relative indices, not predicted safety. Clusters count schools; the crash layer counts reported events with usable locations.</p>\
+<h3>Read the map</h3>\
+<p>Colors show relative indices, not predicted safety. Clusters count schools; crash cells count reported events.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Next step</div>\
-<h3>Build your shortlist</h3>\
-<p>Open a school to read its records. Add options to Compare Schools, then confirm admission, travel and programs with official school sources.</p>\
+<h3>Build a shortlist</h3>\
+<p>Compare school records, then verify admissions, travel and programs with official sources.</p>\
 <a href="#method">Review methodology</a>\
 </article>\
 </section>\
@@ -1413,11 +1429,11 @@ async function compareScreen() {
 <div class="eyebrow">A thoughtful shortlist</div>\
 <h1>Compare schools.<span>Understand the differences.</span>\
 </h1>\
-<p class="muted"><span class="landing-wide-copy">Bring two to four schools together. Examine the six evidence measures side by side, identify missing information, and prepare better questions for school visits.</span><span class="landing-phone-copy">Compare two to four schools across six measures, check missing evidence and prepare visit questions.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Compare two to four schools across six proposed measures. See missing evidence and prepare questions for a visit.</span><span class="landing-phone-copy">Compare 2-4 schools, check missing evidence and prepare visit questions.</span></p>\
 <div class="action-row landing-actions"><button type="button" data-scroll="picker-form">Build a comparison</button><a class="button secondary" href="#map">Explore maps</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>Two to four schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See what is reported and what is missing.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Use observations to ask informed questions.</span></div></div></section>\
+<section class="landing-summary" aria-label="Comparison overview"><div>${homeIcon('compare')}<div><strong>2-4 schools</strong> <span>Review records side by side.</span></div></div><div>${homeIcon('source')}<div><strong>Evidence coverage</strong> <span>See reported and missing measures.</span></div></div><div>${homeIcon('people')}<div><strong>Prepare for visits</strong> <span>Turn observations into questions.</span></div></div></section>\
 <section id="compare-picker" class="panel compare-picker landing-picker" aria-label="Choose schools">\
 <div class="filmstrip-catalog-head">\
 <h2>Find schools to compare</h2>\
@@ -1473,21 +1489,21 @@ async function compareScreen() {
 </div>\
 </section>\
 <div class="compare-hero-footer comparison-reading-note">\
-<p><strong>Compare observations, not school rankings.</strong> Six evidence measures help you prepare questions. Reporting periods and missing information matter.</p>\
+<p><strong>Compare observations, not rankings.</strong> Check periods and missing evidence before drawing conclusions.</p>\
 </div>\
 </div>\
 <div id="compare-overview" class="panel">Preparing comparison…</div>\
 <div id="comparison" class="panel" ${chosen.length < 2 ? 'hidden' : ''}>Loading comparison…</div>\
 <section class="compare-resources" aria-label="Preparing for school visits">\
-<div class="comparison-next-chapter"><div class="eyebrow">From evidence to action</div><h2>Take the next step in person.</h2><p>Use your comparison to plan what to verify with each school.</p></div>\
+<div class="comparison-next-chapter"><div class="eyebrow">From evidence to action</div><h2>Take the next step in person.</h2><p>Use your shortlist to guide a school visit.</p></div>\
 <article>\
 <h3>Prepare for your school visit</h3>\
-<p>Take your shortlist to each school. Confirm eligibility, available seats, current programs and support.</p>\
+<p>Confirm eligibility, available seats, programs and support with each school.</p>\
 <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a> · <a href="https://www.schools.nyc.gov/enrollment/enrollment-help/family-welcome-centers" target="_blank" rel="noopener noreferrer">Family Welcome Centers</a>\
 </article>\
 <article>\
 <h3>Read the evidence in context</h3>\
-<p>Check reporting periods and denominators. Missing records are unknown, not zero; historical evidence does not guarantee safety.</p>\
+<p>Compare matching periods and denominators. Missing records are unknown, not zero.</p>\
 <a href="#method">Read the research methodology</a>\
 </article>\
 <details class="family-visit-checklist" id="family-visit-checklist">\
@@ -1517,19 +1533,19 @@ async function compareScreen() {
     let target = $('#comparison');
     loadPicker();
     if (chosen.length < 2) {
-        target.innerHTML = `<p>Choose at least two schools to compare.</p>`;
+        target.innerHTML = `<p>Select at least two schools to see records side by side.</p>`;
         $('#compare-overview').innerHTML = `<div class="compare-welcome">\
 <div class="comparison-intro">\
 <div class="eyebrow">Your evidence workspace</div>\
 <h2>The side-by-side view</h2>\
-<p>Select ${chosen.length === 0 ? 'at least two schools' : 'one more school'} to see their recorded evidence together.</p>\
+<p>Select ${chosen.length === 0 ? 'two schools' : 'one more school'} to compare records.</p>\
 <button type="button" data-open-picker>Choose ${chosen.length === 0 ? 'schools' : 'another school'}</button>\
-<p class="comparison-state-note">${chosen.length} of 2 required schools selected · up to 4 total.</p>\
+<p class="comparison-state-note">${chosen.length} of 2 required · up to 4 total.</p>\
 </div>\
 <div class="comparison-preview" aria-label="Preview of comparison structure, no school data shown">\
-<div class="preview-label">How your comparison will look</div>\
+<div class="preview-label">Comparison preview</div>\
 <div class="preview-matrix"><span>Evidence</span> <strong>School 1</strong> <strong>School 2</strong>${['School information','Reported measures','Reporting periods'].map(label=>`<span>${label}</span> <span class="preview-value">${chosen.length ? "Selected" : "Not selected"}</span> <span class="preview-value">Not selected</span>`).join('')}</div>\
-<p class="preview-caption">Structure preview only. Actual records appear after you select schools.</p>\
+<p class="preview-caption">Actual records appear after selection.</p>\
 </div>\
 </div>`;
         return;
@@ -1576,7 +1592,7 @@ ${mode === 'evidence' && /^https?:$/.test(location.protocol) ? comparisonSharePa
 </div>\
 <section class="comparison-insights" aria-labelledby="difference-title">\
 <h2 id="difference-title">Understand the differences</h2>\
-<p class="muted">${realMode() ? 'All six evidence measures appear above, including unavailable observations. Not reported means unknown, not zero. Mixed periods, shared lots and differences in exposure limit comparisons; this is not a validated safety ranking.' : 'The weighted contributions explain the arithmetic difference between illustrative scores, not its causes. No recommendation or guarantee of safety is implied.'}</p>${realMode() ? '' : schools.flatMap((a, i) => schools.slice(i + 1).map(b => {
+<p class="muted">${realMode() ? 'All six measures are shown, including missing observations. Mixed periods, shared sites and exposure differences limit comparison; this is not a validated safety ranking.' : 'Weighted contributions show arithmetic, not causes. No recommendation or safety guarantee is implied.'}</p>${realMode() ? '' : schools.flatMap((a, i) => schools.slice(i + 1).map(b => {
             if (a.score == null || b.score == null)
                 return `<article class="notice">\
 <b>${displayEsc(a.name)} and ${displayEsc(b.name)}</b>\
@@ -1617,7 +1633,7 @@ async function methodology() {
 <div class="research-intro landing-copy">\
 <div class="eyebrow">The research behind the records</div>\
 <h1>Methodology &amp; Sources<span>Evidence, explained.</span></h1>\
-<p class="muted"><span class="landing-wide-copy">Follow the evidence from public records to six proposed measures. Understand source coverage, reporting periods, the geographic study area, how the model works and where its conclusions must stop.</span><span class="landing-phone-copy">Explore six proposed measures, their public sources, reporting periods, study area and research limitations.</span></p>\
+<p class="muted"><span class="landing-wide-copy">Follow public records into six proposed measures. Review source coverage, periods and limitations.</span><span class="landing-phone-copy">Explore six proposed measures, sources, periods and limitations.</span></p>\
 <div class="research-banner-actions">\
 <a class="button secondary" href="#sources" data-scroll="source-summary">View source status</a>\
 <button class="secondary" data-scroll="calculator-section">Explore the model</button>\
@@ -1628,7 +1644,7 @@ async function methodology() {
 <div>${homeIcon('source')}<div><strong>6</strong> <span>Proposed evidence measures</span></div></div>\
 <div>${homeIcon('radius')}<div><strong>200 m</strong> <span>Geographic traffic buffer</span></div></div>\
 <div>${homeIcon('people')}<div><strong>Group study</strong> <span>Independent research · not a public safety ranking</span></div></div>\
-</div>\
+</div></div>\
 <article class="panel research-weights"><nav class="method-contents" aria-label="Methodology contents"><strong>Research guide</strong><div><a href="#method/research-questions">Purpose &amp; scope</a> <a href="#method/calculator-section">Scoring model</a> <a href="#method/indicator-guide">Indicators</a> <a href="#method/research-limitations">Limitations</a>${realMode()?'<a href="#method/evidence-coverage-title">Evidence coverage</a>':''}<a href="#method/data-pipeline-title">Data governance</a> <a href="#method/source-heading">Source directory</a></div></nav>\
 <div class="research-section-head">\
 <div>\
@@ -1651,26 +1667,26 @@ async function methodology() {
 </div>\
 </div>`).join('')}</div>\
 </article>\
-</div><div class="feature-grid research-board">\
+<div class="feature-grid research-board">\
 <article class="panel research-principles">\
 <div class="eyebrow">Interpretation</div>\
 <h2>How indices work</h2>\
 <div class="research-principles-grid">\
 <article>\
 <h3>Normalization</h3>\
-<p>Citywide midrank percentiles normalize adverse measures: higher values mean fewer observed events, not proof of lower risk. Guardian agreement uses its reported positive percentage. Missing indicators suppress the composite.</p>\
+<p>Higher adverse-measure indices mean fewer reported events, not proof of lower risk. Missing indicators suppress the composite.</p>\
 </article>\
 <article>\
 <h3>Weighted evidence</h3>\
-<p>Six normalized measures form the weighted research index. Exposure, normalization and reporting bias require independent validation. Evidence mode omits the composite.</p>\
+<p>Six proposed measures form a weighted index. Exposure, normalization and reporting bias still need independent validation.</p>\
 </article>\
 <article>\
 <h3>Geographic scope</h3>\
-<p>A 200-meter buffer measures geographic proximity, not walking distance or causal risk. STEM is not scored.</p>\
+<p>A 200 m buffer is proximity, not a route or cause. STEM is not scored.</p>\
 </article>\
 <article>\
 <h3>Comparability</h3>\
-<p>Compare records only when reporting periods, survey instruments and denominators are compatible.</p>\
+<p>Compare matching periods, survey instruments and denominators.</p>\
 </article>\
 </div>\
 <details id="research-limitations">\
@@ -1680,14 +1696,14 @@ async function methodology() {
 </article>\
 </div>${realMode() ? '<div id="research-summary" class="snapshot-panel">Loading snapshot audit…</div>' : ''}</div>\
 <div class="method-body research-documentation">\
-<section class="panel" aria-labelledby="data-use-title"><h2 id="data-use-title">Privacy and responsible use</h2><p>No account is needed. Your shortlist contains public school identifiers stored on this browser. Clear it on Compare Schools. Search and address text are not saved by Scholytics in browser storage. A consented address lookup sends the entered address to NYC Planning; visible street tiles are requested from OpenStreetMap. The hosting operator must review server retention before public release.</p><p>For official admissions and enrollment information, use <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a>. Scholytics is independent and does not determine eligibility.</p></section>\
-<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Image attribution: the site’s educational illustrations, including the four distinct landing-page scenes and everyday family and school scenarios, were AI-generated to depict generic school and research environments. They are not photographs of identified schools or evidence of actual conditions.</p><p>Which schools serve the intended grade? Which historical conditions are reported for each school and its 200-meter study area? Where do reporting periods, available observations and missing measures differ? These are exploratory questions, not predictions of individual safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
+<section class="panel" aria-labelledby="data-use-title"><h2 id="data-use-title">Privacy and responsible use</h2><p>No account is needed. Shortlists use public school IDs in this browser; searches and addresses aren't saved in browser storage. Address lookup goes to NYC Planning; visible map tiles come from OpenStreetMap. Server retention still needs review before release.</p><p>For official admissions and enrollment information, use <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">NYC MySchools</a>. Scholytics is independent and does not determine eligibility.</p></section>\
+<section class="panel" aria-labelledby="research-questions"><div class="eyebrow">Purpose and scope</div><h2 id="research-questions">Questions the evidence can help answer</h2><p>Site imagery is AI-generated illustration, not photographs of identified schools or actual conditions.</p><p>See which schools serve a grade and which nearby conditions are reported. Missing observations invite questions; they do not predict safety or school quality.</p><details><summary>Exact research formulas and reporting periods</summary><p>Five adverse measures use reverse midrank percentile: 100 × (1 − (average rank − 0.5) / n), using ascending ranks over available mapped schools. Ties share average rank. Guardian agreement retains its actual reported percentage. Filters do not recalculate percentiles.</p><p>Composite = (25 × child + 20 × incidents + 20 × cafeteria + 15 × traffic + 10 × environment + 10 × perceived safety) / 100. All six inputs must be present; otherwise the composite is withheld. This experimental composite is available only in local research mode.</p><p>Periods: collisions and pedestrians 2023-25; incidents 2024-25; cafeteria latest permit visit January 2025 to December 5, 2026; PM2.5 2024; guardian survey 2026. Guardian survey requires at least 10 responses and a 20% response rate, an exploratory research threshold.</p></details></section>\
 ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><div class="eyebrow">Reproducible evidence</div><h2 id="evidence-coverage-title">Coverage and data provenance</h2><p>Reporting completeness varies across measures and school sectors. These counts describe the frozen research catalog, not school quality or comparative safety.</p><div id="evidence-coverage" role="region" aria-label="Evidence coverage statistics">Loading coverage information…</div></section>':''}\
-<section class="panel family-language-guide" aria-labelledby="family-language-title"><h2 id="family-language-title">A guide for families</h2><p>Search for a school, review what is reported, compare like with like and verify admissions with the school. Missing evidence is unknown, not zero.</p><details lang="es"><summary>Guía breve en español</summary><p>Busque una escuela por nombre, código postal o dirección. Revise los datos históricos y compare las mismas medidas y los mismos períodos. Un dato faltante no significa que no hubo incidentes. Los colores y los índices no predicen la seguridad de su hijo ni constituyen una clasificación oficial. Confirme los requisitos de admisión, los programas y los servicios con la escuela o en <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">MySchools</a>.</p><p>Esta guía breve está en español; el resto de la interfaz y las fuentes originales están en inglés.</p></details></section>\
+<section class="panel family-language-guide" aria-labelledby="family-language-title"><h2 id="family-language-title">A guide for families</h2><p>Compare like periods. Missing evidence is unknown, not zero; verify current details with the school.</p><details lang="es"><summary>Guía breve en español</summary><p>Busque una escuela por nombre, código postal o dirección. Revise los datos históricos y compare las mismas medidas y los mismos períodos. Un dato faltante no significa que no hubo incidentes. Los colores y los índices no predicen la seguridad de su hijo ni constituyen una clasificación oficial. Confirme los requisitos de admisión, los programas y los servicios con la escuela o en <a href="https://www.myschools.nyc/" target="_blank" rel="noopener noreferrer">MySchools</a>.</p><p>Esta guía breve está en español; el resto de la interfaz y las fuentes originales están en inglés.</p></details></section>\
 <div class="panel method-explain" id="calculator-section">\
 <div class="eyebrow">Try the model</div>\
 <h2>Explore the scoring model</h2>\
-<p>Move the sliders to see how the six fixed weights combine into a total. This is an illustrative calculation, not school data.</p>\
+<p>Adjust six example inputs to see how proposed weights affect the arithmetic, not a school score.</p>\
 <div class="calculator-workbench"><div class="calculator-inputs"><div id="calculator">${metrics.map((m, i) => `<label class="calc-row">\
 <span>${esc(m)} · ${weights[i]}%</span>\
 <input type="range" data-category="${i}" min="0" max="100" value="80" data-weight="${weights[i]}" aria-label="${esc(m)}"><output>80</output>\
@@ -1697,7 +1713,7 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 </div>\
 <div class="calculator-controls"><button type="button" class="secondary" id="calculator-reset">Reset to 80</button><span>All inputs range from 0 to 100.</span></div>\
 </div>\
-<aside class="contribution-figure" aria-labelledby="contribution-title"><div class="eyebrow">Live arithmetic</div><h3 id="contribution-title">Weighted contributions</h3><p>Each filled bar represents the points contributed out of that measure’s maximum weight.</p><div id="contribution-bars">${metrics.map((m,i)=>`<div class="contribution-row"><div><span>${esc(m)}</span> <strong data-contribution-value="${i}">${(weights[i]*.8).toFixed(1)} / ${weights[i]}</strong></div><div class="contribution-track" aria-hidden="true"><i data-contribution-bar="${i}" style="width:80%"></i></div></div>`).join('')}</div><p class="contribution-note">Illustrative inputs only. This instrument does not score real schools.</p></aside>\
+<aside class="contribution-figure" aria-labelledby="contribution-title"><div class="eyebrow">Live arithmetic</div><h3 id="contribution-title">Weighted contributions</h3><p>Each bar shows points contributed toward its maximum weight.</p><div id="contribution-bars">${metrics.map((m,i)=>`<div class="contribution-row"><div><span>${esc(m)}</span> <strong data-contribution-value="${i}">${(weights[i]*.8).toFixed(1)} / ${weights[i]}</strong></div><div class="contribution-track" aria-hidden="true"><i data-contribution-bar="${i}" style="width:80%"></i></div></div>`).join('')}</div><p class="contribution-note">Illustrative inputs only; not real school data.</p></aside>\
 </div></div>\
 <section class="panel indicator-section" aria-labelledby="indicator-guide">\
 <div class="eyebrow">Measure by measure</div>\
@@ -1732,17 +1748,17 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 <article class="step">\
 <b>01</b>\
 <h3>Acquire</h3>\
-<p>Record publisher, period, checksum and row counts.</p>\
+<p>Log publisher, period and row count.</p>\
 </article>\
 <article class="step">\
 <b>02</b>\
 <h3>Reconcile</h3>\
-<p>Match school-year IDs, shared facilities and duplicate records.</p>\
+<p>Match school IDs; flag shared sites.</p>\
 </article>\
 <article class="step">\
 <b>03</b>\
 <h3>Validate</h3>\
-<p>Review coverage, exposure, uncertainty and bias.</p>\
+<p>Review coverage, exposure and bias.</p>\
 </article>\
 </div>\
 <details>\
@@ -1765,15 +1781,15 @@ ${realMode()?'<section class="panel" aria-labelledby="evidence-coverage-title"><
 <section class="panel method-sources" aria-labelledby="source-heading">\
 <div class="eyebrow">Trace the evidence</div>\
 <h2 id="source-heading">Official source directory</h2>\
-<p class="muted">Trace information back to official publishers. A listed source does not establish acquisition, normalization or independent validation.</p>\
+<p class="muted">Find each measure's publisher and reporting period. A listing does not prove acquisition or validation.</p>\
 <div class="notice" id="source-summary" role="status">Checking acquisition receipts…</div>\
 <div class="source-directory-caption">\
 <span>Publisher records</span> \
-<span>Read acquisition context, reporting periods and limitations.</span>\
+<span>Search by publisher or measure.</span>\
 </div>\
 <details class="source-directory"><summary>Browse publisher records</summary><div class="source-search-tools"><label for="source-query">Find a publisher or measure</label><input id="source-query" type="search" placeholder="Search sources, e.g. traffic" maxlength="120"><p id="source-match-count" role="status">Loading source inventory…</p></div><div class="source-scroll" id="sources" role="region" aria-label="Official source directory">Loading source inventory…</div></details>\
 </section>\
-<section class="panel research-practice"><div class="eyebrow">Research into practice</div><h2>Use evidence to ask better questions.</h2><p>Review reporting periods, recognize unknowns and verify current school information directly. The research does not establish guaranteed safety, causal risk or a validated public ranking.</p><div class="next-step-actions"><a class="button" href="#map">Explore schools</a> <a class="button secondary" href="#compare">Compare schools</a></div></section>\
+<section class="panel research-practice"><div class="eyebrow">Research into practice</div><h2>Use evidence to ask better questions.</h2><p>Check periods and unknowns, then verify current details with the school. This is not a safety prediction or validated ranking.</p><div class="next-step-actions"><a class="button" href="#map">Explore schools</a> <a class="button secondary" href="#compare">Compare schools</a></div></section>\
 </div>\
 </section>`;
     try {
@@ -1968,8 +1984,6 @@ function render({ preserveScroll = false } = {}) {
         filmstripOffset = 0;
     document.querySelectorAll('header nav a,.mobile-dock a,footer nav a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     ({ home, map: mapScreen, compare: compareScreen, method: methodology }[p])();
-    if (mode === 'demo')
-        main.insertAdjacentHTML('afterbegin', '<p class="demo-disclosure">Demonstration only: fictional school records and scores. Not for admissions decisions.</p>');
     const changed = p !== previousPage;
     previousPage = p;
     main.dataset.page = p;

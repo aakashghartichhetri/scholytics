@@ -31,8 +31,6 @@ function render({ preserveScroll = false } = {}) {
         filmstripOffset = 0;
     document.querySelectorAll('header nav a,.mobile-dock a,footer nav a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     ({ home, map: mapScreen, compare: compareScreen, method: methodology }[p])();
-    if (mode === 'demo')
-        main.insertAdjacentHTML('afterbegin', '<p class="demo-disclosure">Demonstration only: fictional school records and scores. Not for admissions decisions.</p>');
     const changed = p !== previousPage;
     previousPage = p;
     main.dataset.page = p;

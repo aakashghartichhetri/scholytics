@@ -102,11 +102,23 @@
 .final-action{min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
 .family-use-photo{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);margin:0;align-self:stretch;min-height:185px}
 .family-use-photo img{display:block;width:100%;height:100%;position:absolute;object-fit:cover;object-position:right center}
+.evidence-flow-figure{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:320px;padding:22px;background:radial-gradient(ellipse at 30% 50%,#123040 0,transparent 70%),#09121a}
+.cin-split .evidence-flow-figure:after{content:none}
+.evidence-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.evidence-flow li{position:relative;display:grid;align-content:start;gap:7px;min-width:0;min-height:126px;padding:12px 10px;background:linear-gradient(145deg,#182027,#0b1015 75%);border:1px solid var(--border);border-radius:4px}
+.evidence-flow li:not(:last-child):after{content:"";position:absolute;top:50%;left:calc(100% + 3px);width:6px;height:1px;background:var(--cyan)}
+.evidence-flow li>span{font-size:12px;line-height:1;color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+.evidence-flow li strong{font-size:15px;line-height:1.25}
+.evidence-flow li small{font-size:12px;line-height:1.35;color:var(--muted)}
+.evidence-flow-figure figcaption{font-size:13px;line-height:1.4;color:var(--muted)}
 @media(max-width:800px){
   .cin-split figure{min-height:220px}
   .cin-section.capabilities{gap:10px}
   .final-action{gap:12px}
   .family-use-photo{min-height:150px}
+  .evidence-flow-figure{min-height:0;padding:16px}
+  .evidence-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evidence-flow li:not(:last-child):after{content:none}
 }
 @media(max-width:520px){
   .cin-split figure{min-height:0}
@@ -115,4 +127,8 @@
   .family-use-photo img{object-position:right center}
   .themes .theme-card div{padding:9px}
   .process .process-line{gap:0}
+  .evidence-flow-figure{padding:12px}
+  .evidence-flow{gap:8px}
+  .evidence-flow li{min-height:104px;padding:10px 8px}
+  .evidence-flow li strong{font-size:14px}
 }
