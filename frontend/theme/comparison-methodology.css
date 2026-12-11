@@ -91,3 +91,24 @@ tr.section th,tr.section td{color:var(--cyan);font-weight:700;background:#142734
 .source a{overflow-wrap:anywhere}
 .source-state{color:var(--ice)}
 
+@media screen{
+  .compare-page .compare-welcome{gap:28px}
+  .compare-page #picker-form{gap:12px}
+  .compare-page #picker-results{gap:14px;padding-block:10px 16px}
+  .compare-page .picker-option{gap:16px;padding:16px}
+  .compare-page .picker-slots{gap:14px}
+  .method-page .research-board{gap:20px}
+  .method-page .method-body{gap:22px;margin-top:20px}
+  .method-page .calculator-workbench{gap:24px;margin-top:20px}
+  .method-page .research-principles-grid{gap:16px;margin-block:18px}
+  .method-page .parent-evidence-grid,.method-page .steps.pipeline{gap:16px}
+  .method-page .snapshot-panel{margin-top:20px;padding:20px}
+}
+
+@media screen and (max-width:800px){
+  .compare-page .compare-welcome{gap:16px}
+  .method-page .research-board,.method-page .method-body{gap:18px}
+  .method-page .calculator-workbench{gap:16px}
+  .method-page .snapshot-panel{padding:14px}
+}
+
