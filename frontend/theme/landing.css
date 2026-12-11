@@ -128,3 +128,34 @@
   .method-stage>.research-weights .method-contents>div:has(a:nth-child(7)) a:nth-child(n+4){grid-column:span 3}
   .method-stage>.research-weights .method-contents a:last-child:nth-child(7){grid-column:span 3}
 }
+
+/* Give every landing page a calmer, consistent editorial rhythm. */
+@media screen and (min-width:801px){
+  .landing-screen{gap:clamp(20px,2vw,24px);margin-bottom:32px}
+  .landing-screen.home-screen{max-width:1500px;gap:clamp(20px,1.5vw,24px);margin-bottom:32px;padding-top:24px}
+  .landing-screen .landing-summary{padding:20px 24px}
+  .landing-screen .landing-summary>div{gap:16px;padding-inline:24px}
+  .landing-screen .landing-summary strong{font-size:18px}
+  .landing-screen .landing-summary span{font-size:15px;line-height:1.5}
+  .landing-screen .map-filter-panel{padding:24px}
+  .landing-screen.home-screen .cin-section{padding-block:32px}
+  .landing-screen.home-screen .capabilities{gap:20px}
+  .landing-screen.home-screen .cap-cards{gap:16px}
+  .landing-screen.home-screen .cap-card{padding:18px}
+  .landing-screen.home-screen .cap-card-heading{gap:10px}
+}
+
+@media screen and (min-width:1151px){
+  .wrap.map-page{max-width:1500px}
+}
+
+@media screen and (min-width:1151px) and (max-height:800px){
+  .landing-screen{gap:12px}
+  .landing-screen .landing-hero,.landing-screen .landing-method{min-height:clamp(324px,42vh,340px);padding-block:16px}
+  .landing-screen .landing-home .cin-hero-inner{min-height:calc(clamp(324px,42vh,340px) - 2px);padding-block:16px}
+  .landing-screen.home-screen{padding-top:0;gap:12px}
+  .landing-screen.home-screen .landing-home{padding-block:0}
+  .landing-screen.home-screen .cin-section{padding-block:14px}
+  .landing-screen.home-screen .capabilities{gap:12px}
+  .landing-screen.home-screen .cap-card{padding:10px}
+}

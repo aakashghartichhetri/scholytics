@@ -113,7 +113,7 @@ header nav a:hover,header nav a[aria-current=page]{color:var(--cyan);border-bott
 .source-strip{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;background:#080b0f;border-bottom:1px solid var(--border);padding:14px var(--pad);font-size:14px;color:var(--muted)}
 .source-strip span{font-weight:600;letter-spacing:.035em}
 .source-strip a{text-transform:uppercase;font-weight:650}
-.cin-section{max-width:1800px;margin:auto;padding:22px var(--pad);border-bottom:1px solid #23333e}
+.cin-section{max-width:1800px;margin:auto;padding:clamp(26px,3vw,38px) var(--pad);border-bottom:1px solid #23333e}
 /* Shared section rhythm and a compact, aligned capability grid. */
 .cin-section.capabilities{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .capabilities .cap-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:0}
@@ -386,6 +386,27 @@ tr.section th,tr.section td{color:var(--cyan);font-weight:700;background:#142734
 .source small,.source-state{display:block;color:var(--muted);font-size:14px;margin:5px 0}
 .source a{overflow-wrap:anywhere}
 .source-state{color:var(--ice)}
+
+@media screen{
+  .compare-page .compare-welcome{gap:28px}
+  .compare-page #picker-form{gap:12px}
+  .compare-page #picker-results{gap:14px;padding-block:10px 16px}
+  .compare-page .picker-option{gap:16px;padding:16px}
+  .compare-page .picker-slots{gap:14px}
+  .method-page .research-board{gap:20px}
+  .method-page .method-body{gap:22px;margin-top:20px}
+  .method-page .calculator-workbench{gap:24px;margin-top:20px}
+  .method-page .research-principles-grid{gap:16px;margin-block:18px}
+  .method-page .parent-evidence-grid,.method-page .steps.pipeline{gap:16px}
+  .method-page .snapshot-panel{margin-top:20px;padding:20px}
+}
+
+@media screen and (max-width:800px){
+  .compare-page .compare-welcome{gap:16px}
+  .method-page .research-board,.method-page .method-body{gap:18px}
+  .method-page .calculator-workbench{gap:16px}
+  .method-page .snapshot-panel{padding:14px}
+}
 
 /* School detail, evidence and feedback */
 dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:100%;width:min(650px,100%);max-width:100%;padding:20px;background:#0c141c;color:var(--text);border:1px solid #426071;overflow:auto;overscroll-behavior:contain;box-shadow:-15px 0 70px #0009}
@@ -854,6 +875,37 @@ h1,h2{text-transform:none;letter-spacing:-.015em}.cap-card h3,.theme-card h3{tex
   .method-stage>.research-weights .method-contents>div:has(a:nth-child(7)) a:nth-child(n+4){grid-column:span 3}
   .method-stage>.research-weights .method-contents a:last-child:nth-child(7){grid-column:span 3}
 }
+
+/* Give every landing page a calmer, consistent editorial rhythm. */
+@media screen and (min-width:801px){
+  .landing-screen{gap:clamp(20px,2vw,24px);margin-bottom:32px}
+  .landing-screen.home-screen{max-width:1500px;gap:clamp(20px,1.5vw,24px);margin-bottom:32px;padding-top:24px}
+  .landing-screen .landing-summary{padding:20px 24px}
+  .landing-screen .landing-summary>div{gap:16px;padding-inline:24px}
+  .landing-screen .landing-summary strong{font-size:18px}
+  .landing-screen .landing-summary span{font-size:15px;line-height:1.5}
+  .landing-screen .map-filter-panel{padding:24px}
+  .landing-screen.home-screen .cin-section{padding-block:32px}
+  .landing-screen.home-screen .capabilities{gap:20px}
+  .landing-screen.home-screen .cap-cards{gap:16px}
+  .landing-screen.home-screen .cap-card{padding:18px}
+  .landing-screen.home-screen .cap-card-heading{gap:10px}
+}
+
+@media screen and (min-width:1151px){
+  .wrap.map-page{max-width:1500px}
+}
+
+@media screen and (min-width:1151px) and (max-height:800px){
+  .landing-screen{gap:12px}
+  .landing-screen .landing-hero,.landing-screen .landing-method{min-height:clamp(324px,42vh,340px);padding-block:16px}
+  .landing-screen .landing-home .cin-hero-inner{min-height:calc(clamp(324px,42vh,340px) - 2px);padding-block:16px}
+  .landing-screen.home-screen{padding-top:0;gap:12px}
+  .landing-screen.home-screen .landing-home{padding-block:0}
+  .landing-screen.home-screen .cin-section{padding-block:14px}
+  .landing-screen.home-screen .capabilities{gap:12px}
+  .landing-screen.home-screen .cap-card{padding:10px}
+}
 /* Compact viewports retain the desktop visual language without scaling the browser or text below its readable minimum. */
 .mobile-dock{display:none}
 @media screen and (max-width:1150px){
@@ -1034,6 +1086,18 @@ h1,h2{text-transform:none;letter-spacing:-.015em}.cap-card h3,.theme-card h3{tex
 
 @media screen and (max-width:350px){.landing-screen{--phone-hero-height:362px}}
 @media screen and (min-width:451px) and (max-width:520px){.landing-screen{--phone-hero-height:328px}}
+
+@media screen and (max-width:800px){
+  .landing-screen{gap:16px;margin-bottom:20px}
+  .landing-screen.home-screen{gap:16px;margin-bottom:20px}
+  .landing-screen.home-screen .cin-section{padding-block:20px}
+}
+@media screen and (max-width:520px){
+  .landing-screen{gap:14px}
+  .landing-screen.home-screen{gap:14px}
+  .landing-screen .landing-summary{padding:10px 12px}
+  .landing-screen .landing-summary>div{padding-block:10px}
+}
 </style>
 <!-- #endregion -->
 

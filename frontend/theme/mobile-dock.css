@@ -178,3 +178,15 @@
 
 @media screen and (max-width:350px){.landing-screen{--phone-hero-height:362px}}
 @media screen and (min-width:451px) and (max-width:520px){.landing-screen{--phone-hero-height:328px}}
+
+@media screen and (max-width:800px){
+  .landing-screen{gap:16px;margin-bottom:20px}
+  .landing-screen.home-screen{gap:16px;margin-bottom:20px}
+  .landing-screen.home-screen .cin-section{padding-block:20px}
+}
+@media screen and (max-width:520px){
+  .landing-screen{gap:14px}
+  .landing-screen.home-screen{gap:14px}
+  .landing-screen .landing-summary{padding:10px 12px}
+  .landing-screen .landing-summary>div{padding-block:10px}
+}

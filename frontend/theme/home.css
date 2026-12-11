@@ -9,7 +9,7 @@
 .source-strip{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;background:#080b0f;border-bottom:1px solid var(--border);padding:14px var(--pad);font-size:14px;color:var(--muted)}
 .source-strip span{font-weight:600;letter-spacing:.035em}
 .source-strip a{text-transform:uppercase;font-weight:650}
-.cin-section{max-width:1800px;margin:auto;padding:22px var(--pad);border-bottom:1px solid #23333e}
+.cin-section{max-width:1800px;margin:auto;padding:clamp(26px,3vw,38px) var(--pad);border-bottom:1px solid #23333e}
 /* Shared section rhythm and a compact, aligned capability grid. */
 .cin-section.capabilities{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .capabilities .cap-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:0}
