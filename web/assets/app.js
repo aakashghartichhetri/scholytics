@@ -156,13 +156,28 @@ function setupNavigation() {
         if (count) link.append(count);
     }
     const compact = matchMedia('(max-width: 1150px)');
+    let lastFocusedNavigationLink = null;
+    document.addEventListener('focusin', event => {
+        const target = event.target;
+        const link = target instanceof Element ? target.closest('a') : null;
+        if (link && (nav.contains(link) || dock.contains(link))) {
+            lastFocusedNavigationLink = link;
+        } else if (target !== document.body) {
+            lastFocusedNavigationLink = null;
+        }
+    });
     // Transfer keyboard focus when a viewport resize swaps navigation landmarks.
     function syncNavigation() {
         const from = compact.matches ? nav : dock;
         const to = compact.matches ? dock : nav;
         const focused = document.activeElement;
-        if (from.contains(focused)) {
-            const href = focused.closest('a')?.getAttribute('href');
+        const sourceLink = from.contains(focused)
+            ? focused.closest('a')
+            : focused === document.body && from.contains(lastFocusedNavigationLink)
+                ? lastFocusedNavigationLink
+                : null;
+        if (sourceLink) {
+            const href = sourceLink.getAttribute('href');
             ([...to.querySelectorAll('a')].find(a => a.getAttribute('href') === href) || to.querySelector('a[aria-current=page]') || to.querySelector('a'))?.focus({preventScroll:true});
         }
     }
