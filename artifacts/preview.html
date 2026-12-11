@@ -895,6 +895,17 @@ h1,h2{text-transform:none;letter-spacing:-.015em}.cap-card h3,.theme-card h3{tex
 @media screen and (min-width:1151px){
   .wrap.map-page{max-width:1500px}
 }
+
+@media screen and (min-width:1151px) and (max-height:800px){
+  .landing-screen{gap:12px}
+  .landing-screen .landing-hero,.landing-screen .landing-method{min-height:clamp(324px,42vh,340px);padding-block:16px}
+  .landing-screen .landing-home .cin-hero-inner{min-height:calc(clamp(324px,42vh,340px) - 2px);padding-block:16px}
+  .landing-screen.home-screen{padding-top:0;gap:12px}
+  .landing-screen.home-screen .landing-home{padding-block:0}
+  .landing-screen.home-screen .cin-section{padding-block:14px}
+  .landing-screen.home-screen .capabilities{gap:12px}
+  .landing-screen.home-screen .cap-card{padding:10px}
+}
 /* Compact viewports retain the desktop visual language without scaling the browser or text below its readable minimum. */
 .mobile-dock{display:none}
 @media screen and (max-width:1150px){
