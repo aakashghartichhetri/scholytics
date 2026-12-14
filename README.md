@@ -1,91 +1,87 @@
 # Scholytics
 
-Scholytics is a collaborative academic research and data science and software engineering project that makes historical New York City school evidence easier to explore, compare, and interpret. We developed the platform to help families and researchers find relevant school records, understand surrounding geographic conditions, and formulate informed questions before making educational decisions. The application is independent of NYC Public Schools and the New York State Education Department (NYSED); it is not an official admissions or school safety service.
+**Education. Evidence. Insight.** Independent academic group project · New York City
 
-## Research purpose
+Scholytics helps families find schools, understand historical school and neighborhood records, and compare their options. It combines public records, geographic analysis and an interactive research interface. Families can use the information to decide what to investigate and what to ask a school before making their own decisions.
 
-We examine the relationship between schools and six proposed measures of their reported school and neighborhood conditions. The frozen research snapshot contains 1,394 mapped schools, 42 additional unmapped identities, 273,484 reported traffic collisions, and 30,142 pedestrian records. Collision and pedestrian records cover 2023-2025. The school catalog focuses on institutions with confirmed K-8 grade overlap; private-school coverage is incomplete, and other reporting periods vary by source.
+## 1. What the website provides
 
-The application presents source-linked observations and descriptive indices. Missing information is distinguished from observed zero values. The experimental six-measure composite is restricted to private academic evaluation because its independent predictive validity and fairness have not been established. Our methodology documents the weighting model, data reconciliation, geographic study radius, assumptions, and limitations; it does not establish a school safety guarantee or current enrollment eligibility.
+| Page | What you can do |
+|---|---|
+| Overview | Learn about the project, six research measures and the available evidence. |
+| School Explorer | Search by school name, ZIP code or grade; filter results, explore the map and save schools to compare. |
+| School Comparison | Compare two to four schools, check dates and missing records, and open school details. |
+| Research & Methodology | Read the research framework, source directory, coverage, governance and release status; explore the illustrative scoring model. |
 
-## Application
+The frozen catalog includes **1,394 mapped schools**, **16 source families** and six research measures. The historical traffic cohort contains 273,484 collision records and 30,142 pedestrian records from 2023–2025. Reporting periods differ by measure; 1,076 mapped schools have all six observations. Private-school coverage is incomplete.
 
-The four primary destinations share a consistent desktop interface and a floating navigation dock on smaller screens.
+Scholytics is independent of NYC Public Schools and NYSED. Historical observations are not predictions, safety ratings, admissions decisions or guarantees of school quality. Missing data does not mean zero incidents. The proposed weighted model is illustrative; public composite scores and rankings are disabled. Confirm current eligibility, programs and services with schools or NYC MySchools.
 
-- **Home** introduces the research, data publishers, scope, and pathways into the main tools.
-- **Explore Maps** supports school discovery by name, address, or ZIP, with grade, borough, and sector filters; interactive geographic layers, marker clustering, school details, and map-area search help users investigate historical evidence. The bundled geography remains available when street tiles cannot load.
-- **Compare Schools** lets users select two to four schools, examine comparable observations and missing evidence, export a comparison, and prepare questions for a school visit. The shortlist is stored on the local browser. Evidence-mode share links carry public school identifiers rather than private searches or family priorities.
-- **Methodology & Sources** explains the six research measures, reporting periods, proposed weights, evidence coverage, source receipts, limitations, and an illustrative calculator. The source directory provides links to the original publishers.
+## 2. Run the project locally
 
-## Technical architecture
-
-The application uses Python 3.13, FastAPI, and Uvicorn on the server, with HTML, CSS, and native JavaScript in the browser. The browser source is assembled into a single ES module and stylesheet using an explicit manifest; no JavaScript framework or package bundler is required. SQLite supports demonstration and reviewed-identity workflows. Evidence and research modes read the frozen analytics snapshot. NumPy, pandas, SciPy, Shapely, PyShp, and OpenPyXL support the research and geographic data pipeline.
-
-The server exposes selected public assets and evidence through its API. Raw datasets are outside the static mounts. Publication restrictions distinguish public evidence from the private research composite. Geographic filtering preserves the documented measurement definitions; changing search filters does not renormalize the research cohort.
-
-## Repository structure
-
-```text
-Scholytics-Cinematic/
-├── app/            FastAPI, catalog, scoring and source validation
-├── frontend/       Browser source and ordered bundle manifest
-│   ├── js/         Navigation, shared utilities and page features
-│   └── theme/      Design tokens, component styles and responsive rules
-├── data/           Frozen inputs, cleaned tables and analytics
-├── scripts/        Build, research, operations and verification tools
-├── tests/          Scientific, API, frontend and historical tests
-├── web/            HTML entry points and served assets
-├── theme/          Generated stylesheet (do not edit directly)
-├── artifacts/      Generated offline preview and release checksums
-├── docs/           Architecture and scientific methodology
-└── scholytics.py   Cross-platform operator CLI
-```
-
-The [architecture guide](docs/ARCHITECTURE.md) explains source ownership, build order, operating modes, maintenance and release boundaries. The [methodology](docs/METHODOLOGY.md) includes the research definitions, source periods, data inventory, and independent review requirements.
-
-## Installation and execution
-
-Use Python 3.13 or newer. Internet access is needed for initial dependency installation and optional online map tiles and address lookup; the historical data snapshot is bundled.
-
-From the extracted project directory, run:
+Install **Python 3.13** and open Terminal in the extracted `scholytics/` folder. On macOS or Linux:
 
 ```sh
-python3.13 scholytics.py verify-release
-python3.13 scholytics.py setup --runtime-only
-python3.13 scholytics.py run
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m scripts.verify_release
+python -m scripts.build_web --check
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000/`. Stop the server with Ctrl+C. On macOS, `bash start-macos.command` provides the same local launch workflow; on Windows, run `start-windows.cmd` or substitute `py -3.13` for `python3.13`.
+Visit **http://127.0.0.1:8000/**. On Windows, create the environment with `py -3.13 -m venv .venv` and activate it in Command Prompt with `.venv\Scripts\activate`. Stop the server with Ctrl+C.
 
-The launcher defaults to evidence mode. For private academic evaluation, explicitly select `run --mode research`. The fictional offline preview at `artifacts/preview.html` is a demonstration, not the real dataset. For container configuration and staging requirements, see the architecture guide.
+No database setup, Node installation, AI API key or raw research download is required. Internet access is needed for live street tiles and optional address lookup.
 
-## Deploying on Vercel
+## 3. Deploy with Vercel
 
-The repository is configured for Vercel's Python runtime and FastAPI detection. Import the repository with its root as the project root and use the default dependency installation. `.python-version` selects Python 3.13, and `vercel.json` checks the committed web build and includes the serving assets and frozen snapshot while excluding raw source data.
+1. Create a **private Git repository** from the contents of `scholytics/`, not its parent folder. Do not commit `.venv`, credentials or the separate private research archive.
+2. Import the repository into Vercel. Select **FastAPI**, Python 3.13 and the root directory containing `vercel.json`. The entry point is `app/main.py` (`app`). Keep the included build command and function configuration.
+3. Evidence mode is the default. If setting an environment variable, use `SCHOLYTICS_MODE=evidence`; other modes are rejected. No external database is required.
+4. Enable **Deployment Protection / Vercel Authentication** on every accessible staging deployment before sharing any URL. Review HTTPS, ingress rate limits, access permissions, request logging and retention. `noindex` is not access control.
+5. Deploy and test the actual protected URL. Check all four pages, six methodology views, school search, comparison, map and mobile navigation. Verify `/api/health` (1,394 schools, evidence mode), `/api/evidence-quality` (1,076 complete schools) and `/api/sources` (16 sources). Confirm that signed-out visitors cannot bypass protection.
 
-Set `SCHOLYTICS_MODE=evidence` in the Vercel project's Production and Preview environment variables before deploying. Evidence mode serves the frozen snapshot without SQLite writes; do not use demo, live, or research mode for a Vercel deployment. Vercel's function filesystem is not persistent, so local SQLite state is not a suitable hosted data store.
+Reference: [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) · [Deployment Protection](https://vercel.com/docs/deployment-protection).
 
-After the first preview deployment, verify `/api/health`, `/api/readiness`, and the `/explore`, `/compare`, and `/methodology` pages. A successful deployment is not public-release approval: follow the authorization, licensing, scientific, accessibility, security, and operational requirements in the architecture and security guides.
+---
 
-## Development and verification
+## 4. Project structure and maintenance
 
-Edit the source under `frontend/`, not the generated files in `web/assets/app.js` and `theme/scholytics.css`. Preserve the manifest order when changing theme modules. For development and testing, install the test dependencies and run the existing quality checks:
+| Folder or file | Purpose |
+|---|---|
+| `app/` | FastAPI backend, search and evidence validation |
+| `frontend/` | Editable JavaScript and CSS source |
+| `web/`, `theme/` | HTML, generated browser bundles and artwork |
+| `data/` | Frozen aggregate school evidence, geometry metadata and source descriptions |
+| `scripts/`, `tests/` | Build, integrity and functional verification |
+| `docs/`, `artifacts/` | Research provenance, communication standards, test records and checksums |
+| `requirements.txt`, `constraints-runtime.txt` | Python runtime dependencies |
+| `vercel.json`, `.vercelignore` | Hosting configuration and exclusions |
+| `SECURITY.md` | Responsible release and security guidance |
+
+Edit the source under `frontend/` or `web/index.html`; do not edit generated bundles directly. Run `python -m scripts.build_web` to rebuild, then verify with `--check`. Update asset version strings when releasing new bundles. Refresh the SHA-256 inventory after approved changes. Keep the original full research archive separately for reproducibility and future data processing.
+
+## 5. Verify before each release
 
 ```sh
-python3.13 scholytics.py setup
-python3.13 scholytics.py build-web
-python3.13 scholytics.py build-web --check
-python3.13 scholytics.py check-data
-python3.13 scholytics.py test
-python3.13 scholytics.py smoke
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m scripts.verify_release
+python -m scripts.build_web --check
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Run `python3.13 -m scripts.mobile_browser_qa` in the configured development environment for the controlled Chromium layout and interaction suite. Runtime dependency versions are constrained in `constraints-runtime.txt`. The full historical pytest collection has a separate CI gate and includes superseded visual contracts and unresolved failures; the maintained test runner is a defined subset, not a claim that the entire collection passes. Full browser, independent accessibility, security, scientific, and operational verification remains necessary before public deployment. Install research dependencies with `setup --research` only when working on reproducibility or data processing; perform experimental rebuilds in a separate copy.
+The browser suite checks twelve screen sizes, navigation, research chapters, typography and practical user journeys with controlled local API responses. The communication suite tests recovery and address-sharing consent. Set `CHROMIUM_PATH` if using a separately installed Chromium. Set `SCHOLYTICS_QA_SCREENSHOTS` to save previews outside the project. Read `docs/VERIFICATION.md` for this release's actual results and limitations. For a real local browser-origin smoke test, run `python -m scripts.origin_check` on a machine that permits browser access to localhost.
 
-## Data, team and attribution
+## 6. Privacy, accessibility and release approval
 
-The source registry in `data/sources.json` and acquisition receipts record the publishers and reporting periods. We use public-source material from NYC Public Schools, NYPD, NYSED, NYC health agencies, and other registered publishers. Street-map tiles are attributed to OpenStreetMap; educational imagery is generated illustration, not documentary photography of identified schools. See the methodology for the source inventory and interpretation limits.
+Shortlists stay in the browser. Address lookup requires confirmation before sending an address to NYC Planning GeoSearch. Street tiles are requested from OpenStreetMap. The serving package excludes raw individual pedestrian records and private composite values. Review provider terms, redistribution permissions and server logging before launch.
 
-The project contributors are Brandon Ljikovic, Simon Zheng, and Aakash Gharti Chhetri. We maintain the project as a group; [contribution guidance](CONTRIBUTING.md) and [security guidance](SECURITY.md) define expectations for changes and responsible handling of data.
+The responsive type system uses H1/H2/H3/H4 at 48/35/25/16 px for laptops and desktops, 40/30/22/16 px for tablets, and 30/24/20/16 px for phones. Body text is 14 px or larger on larger screens, with 13 px permitted on compact phones. Map graphics scale independently. Shared spacing and text-color tokens, keyboard focus styles and reduced-motion support provide a consistent reading experience. WCAG 2.2 AA is a target, not a verified certification. Short screens may scroll to avoid hiding text. The site imagery is generated illustration, not a photograph of a named school.
 
-The supplied repository does not declare a software license. The team must confirm licensing and source redistribution permissions before external distribution or deployment; this README does not grant a license.
+**Release status:** prepared for protected staging. A successful local test run is not a live deployment or independent audit. Before opening public access, obtain scientific validation, redistribution approval, accessibility evaluation, production security review and real-device usability testing. Retain the evidence-only restrictions until the project team approves any change. Report concerns privately through the project maintainers; no public contact address has been verified.
+
+For evidence definitions, provenance and release boundaries, see `docs/DATA_AND_RELEASE.md`; for consistent family-facing language, see `docs/COMMUNICATION_GUIDE.md`.

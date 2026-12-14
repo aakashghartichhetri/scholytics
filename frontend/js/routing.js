@@ -1,6 +1,8 @@
 let lastRenderedProfileHash = null;
 function render({ preserveScroll = false } = {}) {
     const savedScroll = window.scrollY;
+    const oldFocus = document.activeElement;
+    const oldField = preserveScroll && main.contains(oldFocus) && oldFocus.matches("input[name],select[name],button[id]") ? {name:oldFocus.getAttribute("name"),id:oldFocus.id} : null;
     closeExpandedWorkspace();
     homeMapObserver?.disconnect();
     mapListRequest?.abort();
@@ -24,42 +26,65 @@ function render({ preserveScroll = false } = {}) {
         mapMeasure=measureOptions().some(([v])=>v===params.get('measure'))?params.get('measure'):'';filters.sort=mapMeasure||'name';
         mapLayer=Object.hasOwn(layerChoices,params.get('layer'))?params.get('layer'):'';layerGeometry=null;mapWorkspaceView='both';
     }
-    if (p === 'map' && section === 'measure') { const key = location.hash.split('/')[2]; if (measureOptions().some(([v]) => v === key)) { mapMeasure = key; filters = {...filters, sort:key}; } }
+    if (p === 'map' && section === 'measure' && !preserveScroll) { const key = location.hash.split('/')[2]; if (measureOptions().some(([v]) => v === key)) { if(previousPage==='home'){filters={};activeOrigin=null;pageOffset=0;} mapWorkspaceView='both'; mapMeasure = key; filters = {...filters, sort:key}; } }
     if (previousPage === 'compare')
         filmstripObserver?.disconnect();
     if (p === 'compare' && previousPage !== p)
         filmstripOffset = 0;
     document.querySelectorAll('header nav a,.mobile-dock a,footer nav a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     ({ home, map: mapScreen, compare: compareScreen, method: methodology }[p])();
+    // Keep the next action in the actual reading and keyboard order, before supporting detail.
+    const lead = main.querySelector(".landing-copy > .landing-lead");
+    const actions = main.querySelector(".landing-copy > :is(.action-row,.map-landing-actions,.research-banner-actions)");
+    if (lead && actions) lead.after(actions);
+    enhanceReleasePage(p);
+    if (p === 'method') organizeResearchReading(section);
+    else { delete main.dataset.methodView; main.removeAttribute('data-chapter-page'); }
+    // One reading pattern for the content below all four approved openings.
+    const readingSections = {
+        home: '.themes,.home-capabilities,.process,#release-quality',
+        map: '.map-filter-panel,#map-workspace-shell,.map-guide,.map-notes',
+        compare: '#compare-picker,.catalog-panel,#comparison',
+        method: '.editorial-reading-nav,.research-weights,.research-principles,#research-summary,.method-body > .panel,#release-quality'
+    };
+    main.querySelectorAll(readingSections[p]).forEach(el=>el.classList.add('reading-section'));
+    // Put practical guidance before the detailed technical map notes.
+    if(p==='map'){const notes=main.querySelector('.map-notes');if(notes)main.querySelector('.map-page').append(notes);}
     const changed = p !== previousPage;
     previousPage = p;
     main.dataset.page = p;
     if (pageScenes[p]) main.style.setProperty('--page-photo', `url('${pageScenes[p]}')`);
     else main.style.removeProperty('--page-photo');
-    const description = {home:'Explore NYC school records and prepare informed questions.',map:'Find schools by location, grade and available evidence.',compare:'Compare two to four schools without unsupported rankings.',method:'Review research measures, source records, limitations and the team.'}[p];
+    const description = {home:'Explore NYC school records and prepare informed questions.',map:'Find schools by location, grade and available evidence.',compare:'Compare two to four schools without unsupported rankings.',method:'Read research methods, original sources, reporting dates and limitations.'}[p];
     if (description) document.querySelector('meta[name=description]')?.setAttribute('content', description);
-    document.title = ({ home: 'Home', map: 'Explore Maps', compare: 'Compare Schools', method: 'Methodology & Sources' }[p]) + ' | Scholytics';
+    document.title = ({ home: 'Overview', map: 'School Explorer', compare: 'School Comparison', method: 'Research & Methodology' }[p]) + ' | Scholytics';
+    if(p==='method' && section) document.title = (document.getElementById('chapter-title')?.textContent || 'Research & Methodology') + ' | Scholytics';
     window.scrollTo({ top: preserveScroll && !changed ? savedScroll : 0, behavior: 'instant' });
     if (changed)
-        motion(main, [{ opacity: .88 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+        motion(main, [{ opacity: .82, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'ease-out' });
     // No delayed text reveal; immediate readable interaction.
     if (p === 'compare' && section === 'shared') showSharedComparison(location.hash);
     const profileHash = p === 'map' && section === 'school' ? location.hash : null;
     if (profileHash && profileHash !== lastRenderedProfileHash) {
         const id = publicProfileId(profileHash);
         if (mode === 'evidence' && id) detail(id);
-        else toast('Invalid school profile link, or evidence mode required.');
+        else toast('We couldn’t open this school link. Search by school name to find its record.');
     }
     lastRenderedProfileHash = profileHash;
     if (section && p === 'method') {
-        const destination = document.getElementById(section);
+        const destination = document.getElementById(section) || document.getElementById('chapter-title');
         if (destination && main.contains(destination)) {
             if (destination.tagName === 'DETAILS') destination.open = true;
             destination.tabIndex = -1;
             destination.focus({ preventScroll: true });
             // About subsections are complete pages, not in-page anchors.
-            if (p === 'method') destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+            if (destination.id !== 'chapter-title') destination.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
+    }
+    if (p==='map' && section==='measure' && changed) { const target=$('#map-workspace-shell'); if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});} }
+    if (oldField && !changed) {
+        const target = oldField.id ? document.getElementById(oldField.id) : [...main.querySelectorAll("[name]")].find(el => el.getAttribute("name") === oldField.name);
+        if(target && !target.disabled && target.getClientRects().length) target.focus({preventScroll:true});
     }
     if (homeStemFocus) {
         homeStemFocus = false;
@@ -108,6 +133,19 @@ document.addEventListener('click', e => {
     let b = e.target.closest('button,[data-detail],[data-featured],[data-scroll],[data-cluster],#compare-link,[data-home-stem]');
     if (!b)
         return;
+    if (b.hasAttribute('data-reset-map') && main.dataset.page==='map') {
+        activeOrigin=null;filters={};pageOffset=0;mapMeasure='';render({preserveScroll:true});
+        const field=$('#filters input');field?.focus({preventScroll:true});$('#filters')?.scrollIntoView({block:'start',behavior:'instant'});return;
+    }
+    if (b.hasAttribute('data-clear-picker') && main.dataset.page==='compare') {
+        const field=$('#picker-form input');if(field){field.value='';loadPicker('');field.focus({preventScroll:true});}return;
+    }
+    if (b.hasAttribute('data-retry-research') && main.dataset.page==='method') {
+        render({preserveScroll:true});return;
+    }
+    if (b.hasAttribute('data-clear-sources') && main.dataset.page==='method') {
+        const field=$('#source-query');if(field){field.value='';updateSourceFilter();field.focus({preventScroll:true});}return;
+    }
     if (b.dataset.clearFilter && main.dataset.page === 'map') {
         const key = b.dataset.clearFilter;
         if (key === 'proximity') {
@@ -129,7 +167,7 @@ document.addEventListener('click', e => {
         const enabled = b.getAttribute('aria-pressed') !== 'true';
         b.setAttribute('aria-pressed', String(enabled));
         b.textContent = enabled ? 'Hide highlights' : 'Highlight differences';
-        document.querySelectorAll('#comparison tbody tr:not(.section)').forEach(row => {
+        document.querySelectorAll('#comparison > .tablewrap tbody tr:not(.section)').forEach(row => {
             const cells = [...row.querySelectorAll('td')];
             const differs = cells.length > 1 && new Set(cells.map(cell => cell.textContent.replace(/\s+/g, ' ').trim())).size > 1;
             row.classList.toggle('studio-difference', enabled && differs);
@@ -327,8 +365,11 @@ document.addEventListener('keydown', e => {
     }
 });
 window.addEventListener('hashchange', () => {
-    if (mode !== 'unknown' && location.hash !== '#main')
+    if (mode !== 'unknown' && location.hash !== '#main') {
         render();
+        const anchored = location.hash.startsWith("#method/") && main.contains(document.activeElement);
+        if (!anchored && !dialog.open && !homeStemFocus && !main.contains(document.activeElement)) main.focus({preventScroll:true});
+    }
 });
 function closeDrawer() {
     if (!dialog.open)
@@ -352,7 +393,7 @@ dialog.addEventListener('close', () => detailEpoch++);
 document.addEventListener('change', e => {
     if (e.target.id === 'differences-only') {
         const enabled=e.target.checked;
-        document.querySelectorAll('#comparison tbody tr:not(.section)').forEach(row=>{ const cells=[...row.querySelectorAll('td')]; row.hidden=enabled && new Set(cells.map(cell=>cell.textContent.replace(/\s+/g,' ').trim())).size<2; });
+        document.querySelectorAll('#comparison > .tablewrap tbody tr:not(.section)').forEach(row=>{ const cells=[...row.querySelectorAll('td')]; row.hidden=enabled && new Set(cells.map(cell=>cell.textContent.replace(/\s+/g,' ').trim())).size<2; });
         return;
     }
     if (e.target.id === 'layer-select')
@@ -401,7 +442,7 @@ function updateSourceFilter() {
         record.hidden = !record.textContent.toLocaleLowerCase().includes(query);
         if (!record.hidden) shown++;
     }
-    status.textContent = `${shown} of ${records.length} publisher records` + (shown ? '' : ' · No matching sources. Try a different term.');
+    status.textContent = `${shown} of ${records.length} publisher records` + (shown ? '' : ' · No sources match. Try a different topic or publisher name.');
 }
 document.addEventListener('input', e => {
     if (e.target.matches('#calculator [data-weight]')) updateCalculator();

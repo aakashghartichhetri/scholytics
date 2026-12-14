@@ -1,5 +1,5 @@
 // #region 09 · SCHOOL DETAILS & EVIDENCE DRAWER
-// Observed evidence, STEM mentions, admissions, individual school details.
+// Reported records, STEM mentions, admissions, individual school details.
 
 // One definition of reported evidence for the detail guide, coverage and comparison.
 // Availability is a data property, not a judgment about school quality.
@@ -22,14 +22,14 @@ function coverageStrip(s) {
 }
 function evidenceCompass(s) {
     const measures=evidenceMeasures(s), count=observedCount(s);
-    return `<section class="evidence-compass" aria-labelledby="compass-heading"><div class="compass-heading"><div><p class="compass-kicker">EVIDENCE COVERAGE</p><h3 id="compass-heading">Know what to ask.</h3></div><div class="compass-count"><strong>${count}<small>/6</small></strong> <span>reported</span></div></div>${coverageStrip(s)}<p class="compass-description">${count===6?'All six observations are present. Their scope and reporting dates still matter.':`${6-count} of six observations are not reported in this snapshot. Missing evidence is not zero.`} Coverage is not a safety score. Solid segments are reported; striped segments are missing.</p><details class="compass-details"><summary>Explore evidence &amp; questions</summary><div class="compass-list">${measures.map((m,i)=>`<article class="compass-item" data-measure="${m.key}" data-reported="${present(m.value)}"><div class="compass-index" aria-hidden="true">0${i+1}</div><div><h4>${displayEsc(m.short)}</h4><p class="compass-observation"><span class="compass-state">${present(m.value)?'Reported':'Not reported'}</span>${present(m.value)?` · ${displayEsc(m.name)}: ${esc(m.value)}`:''}</p><p class="compass-scope">${displayEsc(m.scope)}</p><p class="compass-question">${displayEsc(m.question)}</p></div></article>`).join('')}</div><button type="button" class="secondary" data-export-compass>Download visit guide</button><p class="compass-footnote">Includes all six questions and the evidence limits. No private notes included.</p><p id="compass-feedback" role="status"></p></details></section>`;
+    return `<section class="evidence-compass" aria-labelledby="compass-heading"><div class="compass-heading"><div><p class="compass-kicker">EVIDENCE COVERAGE</p><h3 id="compass-heading">Check which records are available</h3></div><div class="compass-count"><strong>${count}<small>/6</small></strong> <span>reported</span></div></div>${coverageStrip(s)}<p class="compass-description">${count===6?'All six measures have records. Check what they cover and their dates.':`${6-count} of six measures have no reported record in this dataset. Missing does not mean zero.`} This shows available records, not safety. Solid bars mean reported; striped bars mean missing.</p><details open class="compass-details"><summary>Explore evidence &amp; questions</summary><div class="compass-list">${measures.map((m,i)=>`<article class="compass-item" data-measure="${m.key}" data-reported="${present(m.value)}"><div class="compass-index" aria-hidden="true">0${i+1}</div><div><h4>${displayEsc(m.short)}</h4><p class="compass-observation"><span class="compass-state">${present(m.value)?'Reported':'Not reported'}</span>${present(m.value)?` · ${displayEsc(m.name)}: ${esc(m.value)}`:''}</p><p class="compass-scope">${displayEsc(m.scope)}</p><p class="compass-question">${displayEsc(m.question)}</p></div></article>`).join('')}</div><button type="button" class="secondary" data-export-compass>Download visit guide</button><p class="compass-footnote">Includes all six questions and the evidence limits. No private notes included.</p><p id="compass-feedback" role="status"></p></details></section>`;
 }
 function exportCompass(s) {
     const lines=['Scholytics | School visit guide',s.name,dataModeLabel(),'Reporting snapshot; not a safety score, ranking or admissions recommendation. Missing means unknown, not zero. Confirm current conditions directly.',''];
     for(const m of evidenceMeasures(s)) lines.push(m.short, m.name+': '+(present(m.value)?String(m.value):'Not reported'),m.scope,'Ask: '+m.question,'');
     const url=URL.createObjectURL(new Blob([displayText(lines.join('\n'))],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='scholytics-visit-guide.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $('#compass-feedback').textContent='Visit guide downloaded.';
+    $('#compass-feedback').textContent='Visit guide download started.';
 }
 function evidenceMarkup(s) {
     const e = s.evidence || {}, t = e.traffic || {}, c = e.cafeteria, g = e.survey?.guardian_q27;
@@ -50,12 +50,12 @@ function evidenceMarkup(s) {
 </div>`).join('')}</div>${present(t.unknown_age_injured_or_killed_200m) ? `<p>${esc(t.unknown_age_injured_or_killed_200m)} injured or killed pedestrian records with unknown age in buffer.</p>` : ''}${present(t.crashes_100m) && present(t.crashes_300m) ? `<p>Reported counts at 100 m / 300 m: ${esc(t.crashes_100m)} / ${esc(t.crashes_300m)}.</p>` : ''}<a href="https://data.cityofnewyork.us/d/h9gi-nx95" target="_blank" rel="noopener noreferrer">NYPD crash data</a>\
 </details>` : '';
     return `<section class="research-evidence">\
-<h3>Observed evidence</h3>\
+<h3>Reported records</h3>\
 <p class="muted">${boxes.length} of 6 measures reported. Only available observations are shown; omitted measures are unknown, not zero. Counts describe reported observations, not a guarantee of safety.</p>${boxes.length ? `<div class="evidence-grid">${boxes.map(([label, v, scope, sourceName]) => `<div>\
 <b class="evidence-label">${displayEsc(label)}</b> \
 <strong class="evidence-value">${esc(v)}</strong> \
 <small class="evidence-context">${displayEsc(scope)}</small> <a class="evidence-source-link" href="#method/source-heading">${displayEsc(sourceName)} · sources</a>\
-</div>`).join('')}</div>` : ''}${mode === 'research' && normalized.some(present) ? `<details class="research-index">\
+</div>`).join('')}</div>` : ''}${mode === 'research' && normalized.some(present) ? `<details open class="research-index">\
 <summary>Exploratory normalization${present(s.research.composite) ? ' and composite' : ''} - not a safety ranking</summary>\
 <p>Relative research indices use adverse-measure midrank percentiles, except guardian agreement (actual percentage). Weights are provisional; incomplete evidence suppresses the composite. Do not use this index for admissions or safety decisions.</p>${present(s.research.composite) ? `<p>\
 <b>${esc(s.research.composite)} / 100 exploratory index</b> · ${esc(s.research.coverage)}/6</p>` : ''}${metrics.map((m, i) => present(normalized[i]) ? `<div class="metric">\
@@ -65,7 +65,7 @@ function evidenceMarkup(s) {
 </div>\
 <div class="bar"><i style="width:${normalized[i]}%;background:var(--ch-border-strong)"></i>\
 </div>\
-</div>` : '').join('')}</details>` : ''}${history}${histories || inspection || guardian || otherSurvey ? `<details>\
+</div>` : '').join('')}</details>` : ''}${history}${histories || inspection || guardian || otherSurvey ? `<details open>\
 <summary>Additional reported evidence</summary>${histories}${inspection}${guardian}${otherSurvey}</details>` : ''}</section>`;
 }
 function directoryMarkup(s) {
@@ -74,17 +74,17 @@ function directoryMarkup(s) {
     const enrollment = (s.evidence?.enrollment || []).filter(r => present(r.students));
     const quality = s.evidence?.quality_safety_2024_25;
     return `${matches.length ? `<section class="stem-evidence">\
-<h3>STEM directory mentions</h3>\
+<h3>STEM programs listed in the directory</h3>\
 <p class="muted">Reported in Fall 2026 NYCPS directory text. Confirm current offerings with the school.</p>\
 <div class="program-grid">${matches.map(p => `<div>\
 <b>${esc(p)}</b> \
 <span class="program-state">Directory mention</span> ${present(s.program_evidence[p].excerpt) ? `<small>${displayEsc(s.program_evidence[p].excerpt)}</small>` : ''}</div>`).join('')}</div>\
-</section>` : ''}${admissions.length ? `<details>\
+</section>` : ''}${admissions.length ? `<details open>\
 <summary>Admissions and eligibility</summary>${admissions.map(r => `<article class="directory-entry">${present(r.program) ? `<b>${displayEsc(r.program)}</b>` : ''}${present(r.method) ? `<p>${displayEsc(r.method)}</p>` : ''}${present(r.first_priority) ? `<p>${displayEsc(r.first_priority)}</p>` : ''}<small>${displayEsc(r.period)} · ${displayEsc(r.directory)}</small>\
 </article>`).join('')}<p>Verify the current cycle and address eligibility with <a href="https://www.schools.nyc.gov/enrollment" target="_blank" rel="noopener noreferrer">NYC Public Schools</a>.</p>\
-</details>` : ''}${enrollment.length || present(quality) ? `<details>\
+</details>` : ''}${enrollment.length || present(quality) ? `<details open>\
 <summary>Enrollment and school quality records</summary>${enrollment.map(r => `<p>${displayEsc(r.year)}: ${esc(r.students)} enrolled</p>`).join('')}${present(quality) ? `<p>School Quality Report 2024-25 safety-positive field: ${esc(quality)}.</p>` : ''}<a href="https://infohub.nyced.org/reports/admissions-and-enrollment/directory-data" target="_blank" rel="noopener noreferrer">Official directory snapshot</a>\
-</details>` : ''}<p class="muted">Only reported school information is displayed. An omitted program or measure is not evidence of absence. <a href="#method">Review methodology and coverage</a>.</p>`;
+</details>` : ''}<p class="muted">We show only the information available in the records. A missing program or measure does not mean it is absent. <a href="#method">Check research methods and coverage</a>.</p>`;
 }
 function metricBars(s) {
     return metrics.map((m, i) => `<div class="metric">\
@@ -99,6 +99,10 @@ function metricBars(s) {
 let currentDetailSchool = null;
 async function detail(id) {
     const e = epoch, req = ++detailEpoch;
+    currentDetailSchool = null;
+    dialog.innerHTML = '<div class="drawer-head"><h2 id="detail-title">Opening school record</h2><button class="secondary" id="close" aria-label="Close school details">×</button></div><p role="status">Loading the school’s reported records…</p>';
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
     try {
         let s = await api('schools/' + encodeURIComponent(id));
         if (e !== epoch || req !== detailEpoch)
@@ -106,12 +110,12 @@ async function detail(id) {
         currentDetailSchool = s;
         dialog.innerHTML = `<div class="drawer-head">\
 <div>\
-<div class="eyebrow">School intelligence</div>\
+<div class="eyebrow">School record</div>\
 <h2 id="detail-title">${displayEsc(s.name)}</h2>\
 <p class="muted">${label(s)} · ${displayEsc(s.address || 'Address not available')}</p>\
 </div>\
 <button class="secondary" id="close" aria-label="Close school details">×</button>\
-</div>${schoolProfileActions(s)}${realMode() ? `<div class="notice">${mode === 'research' ? 'Local research snapshot' : 'Official-source evidence snapshot'} · Safety rankings not approved · ${displayEsc(s.period)}${s.coordinate_source ? ` · <a href="${safeLink(s.coordinate_source)}" target="_blank" rel="noopener noreferrer">Coordinate source</a>` : ''} · <a href="${safeLink(s.sector === 'private' ? s.source : 'https://www.schools.nyc.gov/schools/' + s.id.slice(2))}" target="_blank" rel="noopener noreferrer">School information</a>\
+</div>${schoolProfileActions(s)}${realMode() ? `<div class="notice">${mode === 'research' ? 'Local research snapshot' : 'Historical records from public sources'} · Safety rankings not approved · ${displayEsc(s.period)}${s.coordinate_source ? ` · <a href="${safeLink(s.coordinate_source)}" target="_blank" rel="noopener noreferrer">Map location source</a>` : ''} · <a href="${safeLink(s.sector === 'private' ? s.source : 'https://www.schools.nyc.gov/schools/' + s.id.slice(2))}" target="_blank" rel="noopener noreferrer">School information</a>\
 </div>${evidenceCompass(s)}${evidenceMarkup(s)}${directoryMarkup(s)}` : `<div class="notice">${mode === 'demo' ? 'Fictional demonstration record' : 'Reviewed identity only; safety evidence not yet validated'} · ${displayEsc(s.period)}</div>\
 <div class="scorebig" style="color:${color(s.score)}">${s.score == null ? '<span class="unscored">Not scored</span>' : `${val(s.score)} <small class="metric-unit">/100</small>`}</div>\
 <p>\
@@ -128,27 +132,34 @@ async function detail(id) {
 <b>${esc(p)}</b> \
 <span class="program-state ${esc(s.programs?.[p] || 'unknown')}">${esc(programLabel(s.programs?.[p]))}</span>\
 </div>`).join('')}</div>\
-<details>\
+<details open>\
 <summary>Admissions and eligibility</summary>\
 <p>Admissions priority has not been verified. Confirm eligibility using the <a href="https://www.schools.nyc.gov/enrollment" target="_blank" rel="noopener noreferrer">NYC Public Schools enrollment guidance</a>.</p>\
 </details>\
-<details>\
+<details open>\
 <summary>Historical evidence and improvement opportunities</summary>\
 <p>Historical trends and causal improvement estimates are not validated. Investigate the lowest measured indicator using source evidence before proposing an intervention. Individual indicator values are not evidence that an intervention will improve safety.</p>\
 </details>\
-<details>\
+<details open>\
 <summary>Data provenance and coverage</summary>\
 <p>Reporting period: ${displayEsc(s.period)}. ${s.coverage} of 6 proposed indicators are populated. ${s.source ? `<a href="${safeLink(s.source)}" rel="noopener noreferrer" target="_blank">Identity source</a>` : 'No official school record is attached to this demonstration.'}</p>\
 </details>`}<p>${compareButton(s)} <a class="button" href="#compare" id="compare-link">Compare schools</a>\
 </p>`;
+        if (realMode()) dialog.insertAdjacentHTML("beforeend", historicalEvidence([s]));
         if (!dialog.open)
             dialog.showModal();
         dialog.scrollTop = 0;
+        const title = dialog.querySelector("#detail-title");
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
         motion(dialog, [{ transform: 'translateX(100%)', opacity: 1 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
     catch {
-        if (e === epoch && req === detailEpoch)
-            toast('School details unavailable. Try again.');
+        if (e === epoch && req === detailEpoch && dialog.open) {
+            dialog.innerHTML = '<div class="drawer-head"><h2 id="detail-title">School record unavailable</h2><button class="secondary" id="close" aria-label="Close school details">×</button></div><p role="alert">We couldn’t open this school’s record. Try again or close this window to return to your results.</p><button type="button" id="retry-detail">Try again</button>';
+            $('#retry-detail').addEventListener('click',()=>detail(id),{once:true});
+            $('#retry-detail').focus();
+        }
     }
 }
 

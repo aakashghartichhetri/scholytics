@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from fastapi import FastAPI,Query,HTTPException,Request
-from fastapi.responses import FileResponse,JSONResponse
+from fastapi.responses import FileResponse,JSONResponse,HTMLResponse,PlainTextResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 from . import store, inventory, research_store, geocode
 from .scoring import score,band,METRICS,WEIGHTS,distance_m
 from .search import normalize_search
@@ -12,6 +13,7 @@ from math import isfinite
 import re
 import json
 from collections import Counter
+from html import escape
 from pydantic import BaseModel, Field, StrictBool
 
 # Cache only normalized public catalog text, never user-entered queries.
@@ -21,12 +23,53 @@ normalize_catalog_search = lru_cache(maxsize=2048)(normalize_search)
 @asynccontextmanager
 async def lifespan(app):
     store.init();yield
-app=FastAPI(title='Scholytics',version='11.0.0',docs_url=None,redoc_url=None,lifespan=lifespan)
+app=FastAPI(title='Scholytics',version='14.0.0',docs_url=None,redoc_url=None,lifespan=lifespan)
+app.add_middleware(GZipMiddleware,minimum_size=2048,compresslevel=4)
+
+class BoundedAddressBody:
+    """Bound the existing address-lookup request before JSON parsing.
+
+    No address contents are logged or retained after the request. Ingress rate
+    limits and staging authentication remain deployment responsibilities.
+    """
+    MAX_BYTES = 4096
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if (scope['type'] != 'http' or scope.get('path') != '/api/geocode'
+                or scope.get('method') != 'POST'):
+            return await self.app(scope, receive, send)
+        data = bytearray()
+        while True:
+            message = await receive()
+            if message['type'] == 'http.disconnect':
+                return
+            chunk = message.get('body', b'')
+            if len(chunk) > self.MAX_BYTES - len(data):
+                response = JSONResponse({'detail': 'Address lookup request is too large.'}, status_code=413)
+                return await response(scope, receive, send)
+            data.extend(chunk)
+            if not message.get('more_body', False):
+                break
+        buffered = bytes(data)
+        delivered = False
+        async def replay():
+            nonlocal delivered
+            if not delivered:
+                delivered = True
+                return {'type': 'http.request', 'body': buffered, 'more_body': False}
+            return await receive()
+        return await self.app(scope, replay, send)
+
+app.add_middleware(BoundedAddressBody)
 @app.middleware('http')
 async def headers(request:Request,call_next):
     response=await call_next(request)
     response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()';response.headers['X-Content-Type-Options']='nosniff';response.headers['Referrer-Policy']='strict-origin-when-cross-origin';response.headers['X-Frame-Options']='DENY';response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
     path=request.url.path
+    if path not in ('/robots.txt',): response.headers['X-Robots-Tag']='noindex, nofollow'
     if path.startswith('/api/'):response.headers['Cache-Control']='no-store'
     elif path.startswith(('/assets/','/theme/')):
         response.headers['Cache-Control']='public, max-age=86400' if path.endswith(('.webp','.jpg','.svg','.png','.ico')) else 'no-cache'
@@ -177,11 +220,30 @@ app.mount('/assets',StaticFiles(directory=store.ROOT/'web/assets'),name='assets'
 app.mount('/theme', StaticFiles(directory=store.ROOT/'theme'), name='theme')
 @app.get('/docs',include_in_schema=False)
 def docs():return FileResponse(store.ROOT/'web/api-reference.html')
+@app.get('/api/evidence-quality')
+def evidence_quality():
+    if store.mode()!='evidence':raise HTTPException(404,'Evidence quality dashboard requires evidence mode')
+    rows,audit,_=research_store.load()
+    points=[research_store.map_point(r)['map_values'] for r in rows]
+    counts={k:sum(p[k] is not None for p in points) for k in ('child','incidents','cafeteria','traffic','air','survey')}
+    receipt=json.loads((research_store.DATA/'release_manifest.json').read_text())
+    return {'mapped':len(rows),'unmapped':len(research_store.unmapped()),'complete':sum(all(v is not None for v in p.values()) for p in points),'coverage':counts,'sectors':audit['identity']['sector_counts'],'source_families':audit['acquisition_families'],'snapshot_sha256':receipt['files']['school_evidence.json'],'traffic_period':'2023–2025','external_validation':'pending','rankings_approved':False}
+
+@app.get('/robots.txt',include_in_schema=False)
+def robots():return PlainTextResponse('User-agent: *\nDisallow: /\n')
+
 @app.get('/explore',include_in_schema=False)
 @app.get('/compare',include_in_schema=False)
 @app.get('/methodology',include_in_schema=False)
 @app.get('/')
-def home():return FileResponse(store.ROOT/'web/index.html')
+def home(request:Request):
+    titles={'/':'Overview','/explore':'School Explorer','/compare':'School Comparison','/methodology':'Research & Methodology'}
+    descriptions={'/':'Independent research on historical NYC school and neighborhood evidence.','/explore':'Find NYC schools and explore historical geographic evidence.','/compare':'Compare two to four school records with missing evidence clearly identified.','/methodology':'Review methods, sources, limitations and research governance.'}
+    path=request.url.path
+    html=(store.ROOT/'web/index.html').read_text(encoding='utf-8')
+    html=re.sub(r'<title>.*?</title>',lambda _:f'<title>Scholytics | {escape(titles.get(path,"Overview"))}</title>',html,count=1)
+    html=re.sub(r'<meta name="description" content="[^"]*">',lambda _:f'<meta name="description" content="{escape(descriptions.get(path,descriptions["/"]))}">',html,count=1)
+    return HTMLResponse(html)
 
 @app.get('/favicon.ico',include_in_schema=False)
 def favicon():return FileResponse(store.ROOT/'web/assets/favicon.ico',media_type='image/x-icon')

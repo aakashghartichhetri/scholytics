@@ -59,7 +59,7 @@ const label = (s) => `${realMode() ? esc(sectorName(s)) + ' · ' : ''}${displayE
 function add(id) {
     if (chosen.includes(id)) {
         chosen = chosen.filter(x => x !== id);
-        toast('Removed from comparison');
+        toast(`School removed. ${chosen.length} of 4 selected.`);
     }
     else if (chosen.length === 4) {
         toast('Compare up to four schools. Remove one first.');
@@ -67,7 +67,7 @@ function add(id) {
     }
     else {
         chosen.push(id);
-        toast('Added to comparison');
+        toast(`School added. ${chosen.length} of 4 selected.${chosen.length===1?' Add one more to compare.':''}`);
     }
     try {
         persistShortlist();
@@ -76,12 +76,12 @@ function add(id) {
     ;
     updateCount();
     document.querySelectorAll('[data-add]').forEach(b => {
-        b.textContent = chosen.includes(b.dataset.add) ? '✓ Added / remove' : 'Compare';
+        b.textContent = chosen.includes(b.dataset.add) ? 'Remove from comparison' : 'Add to comparison';
         b.setAttribute('aria-pressed', String(chosen.includes(b.dataset.add)));
     });
 }
 function compareButton(s) {
-    return `<button class="secondary small" data-add="${esc(s.id)}" aria-pressed="${chosen.includes(s.id)}">${chosen.includes(s.id) ? '✓ Added / remove' : 'Compare'}</button>`;
+    return `<button class="secondary small" data-add="${esc(s.id)}" aria-pressed="${chosen.includes(s.id)}">${chosen.includes(s.id) ? 'Remove from comparison' : 'Add to comparison'}</button>`;
 }
 
 // #endregion

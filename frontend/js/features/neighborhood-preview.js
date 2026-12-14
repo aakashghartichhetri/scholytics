@@ -79,7 +79,7 @@ async function homePreview(borough) {
     }
     catch {
         if (e === epoch && req === homeReq)
-            $('#featured-schools').textContent = 'School preview unavailable. Select another borough to retry.';
+            $('#featured-schools').textContent = 'School preview could not load. Choose a borough to try again.';
     }
 }
 

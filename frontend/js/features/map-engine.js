@@ -198,6 +198,7 @@ async function nearAddress(formId) {
         toast('Enter a full NYC street address with borough or ZIP.');
         return;
     }
+    if (!window.confirm('Send the address you entered to NYC Planning GeoSearch to find nearby schools? You can cancel and search by school name or ZIP code instead.')) return;
     // Address choices and school details share one dialog: only the latest intent may render.
     const req = ++detailEpoch, screen = epoch;
     toast('Looking up address with NYC Planning…');
@@ -297,7 +298,7 @@ async function setLayer(value) {
         if (e === epoch && req === layerEpoch) {
             // A failed render must not leave invalid geometry in subsequent redraws.
             layerGeometry = null;
-            if (status) status.textContent = 'Boundary layer unavailable';
+            if (status) status.textContent = 'Map boundaries could not load. You can still search for schools.';
         }
     }
 }

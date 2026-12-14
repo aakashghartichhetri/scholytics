@@ -59,7 +59,7 @@ async function loadPicker(q = pickerQuery) {
         $('#picker-slots').innerHTML = Array.from({ length: 4 }, (_, i) => {
             const school = selected[i];
             return chosen[i] && !school ? `<div class="picker-slot filled">\
-<b>School details unavailable</b>\
+<b>School record could not load</b>\
 <button class="secondary small" data-picker="${esc(chosen[i])}">Remove</button>\
 </div>` : school ? `<div class="picker-slot filled">\
 <b>${displayEsc(school.name)}</b>\
@@ -75,15 +75,15 @@ async function loadPicker(q = pickerQuery) {
 </button>\
 </div>`;
         }).join('');
-        $('#picker-result-count').textContent = `${catalog.schools.length} loaded${Number.isFinite(catalog.total) ? ' · ' + catalog.total.toLocaleString() + ' matching' : ''}`;
+        $('#picker-result-count').textContent = `${catalog.schools.length} shown${Number.isFinite(catalog.total) ? ' · ' + catalog.total.toLocaleString() + ' matching' : ''}`;
         results.innerHTML = catalog.schools.length ? catalog.schools.map(r => `<article class="picker-option">\
 <div>\
 <b>${displayEsc(r.name)}</b> \
 <small>${label(r)}</small>\
 </div>\
 <button class="secondary small" data-picker="${esc(r.id)}" aria-pressed="${chosen.includes(r.id)}" ${chosen.length >= 4 && !chosen.includes(r.id) ? 'disabled' : ''}>${chosen.includes(r.id) ? 'Remove' : 'Add school'}</button>\
-</article>`).join('') : '<p class="notice">No matching schools. Try another search.</p>';
-        $('#filmstrip-hint').textContent = catalog.total > catalog.schools.length ? 'Browse the first 24 matches, or narrow your search.' : catalog.schools.length ? 'Browse the school cards horizontally.' : 'Try a different school name or ZIP.';
+</article>`).join('') : '<p class="notice">No schools match this search. Try a shorter name, a school address or a ZIP code.</p><div class="recovery-actions"><button type="button" class="secondary" data-scroll="picker-form">Edit search</button><button type="button" class="secondary" data-clear-picker>Clear search</button></div>';
+        $('#filmstrip-hint').textContent = catalog.total > catalog.schools.length ? 'First 24 matches. Narrow your search to find a specific school.' : catalog.schools.length ? 'Scroll sideways or use Previous and Next to browse schools.' : 'Try a different school name or ZIP.';
         results.setAttribute('aria-busy','false');
         bindFilmstrip(results);
         if (pickerFocus) {
@@ -94,8 +94,9 @@ async function loadPicker(q = pickerQuery) {
     catch {
         if (e === epoch && req === pickerEpoch) {
             results.setAttribute('aria-busy','false');
-            results.textContent = 'School catalog unavailable. Search again to retry.';
-            $('#picker-result-count').textContent = 'Catalog unavailable';
+            results.innerHTML = '<p role="alert">We couldn’t load the school list. Your search and selected schools have not changed.</p><button type="button" class="secondary" id="retry-picker">Try again</button>';
+            $('#retry-picker').addEventListener('click',()=>loadPicker(pickerQuery),{once:true});
+            $('#picker-result-count').textContent = 'School list unavailable';
         }
     }
 }

@@ -1,0 +1,986 @@
+[
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Find, understand and compare.",
+    "after": "Find schools. Compare what is known.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Start with your child’s needs.",
+    "after": "Start with your child’s grade and location.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Scholytics brings public school records, neighborhood evidence and interactive maps together to help NYC families explore their options.",
+    "after": "Scholytics brings school and neighborhood records into one place, so you can find schools and compare the information available about them.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Research indicators",
+    "after": "Types of records",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Publisher families",
+    "after": "Groups of public sources",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Explore six measures",
+    "after": "What you can learn",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Six measures cover child pedestrian injuries, school incidents, traffic collisions, guardian surveys, cafeteria inspections and area air quality.",
+    "after": "Review six kinds of records: child pedestrian injuries and deaths, school incidents, traffic crashes, family safety surveys, cafeteria inspections and local air quality.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Check the evidence</h3>",
+    "after": "Know what is covered</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "All six measures are reported for 1,076 of the 1,394 mapped schools; private-school coverage is incomplete.",
+    "after": "All six measures are available for 1,076 of 1,394 mapped schools. Most private schools are not covered.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Take the next step</h3>",
+    "after": "Choose what to explore</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Search by grade or location, compare schools and confirm admission requirements and programs directly with each school.",
+    "after": "Find schools for your child’s grade, compare records, then check current admission rules and programs with the school.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Explore maps",
+    "after": "Find schools",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Start with the information you need.",
+    "after": "Choose a task to get started.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Discover the method",
+    "after": "Read our research methods",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Side-by-side comparison",
+    "after": "Compare school records",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Check the sources",
+    "after": "Check the sources",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Area PM2.5 levels, not individual exposure.",
+    "after": "Fine particles in the surrounding air (PM2.5), not a child’s personal exposure.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Guardian survey responses and coverage.",
+    "after": "How responding parents and guardians answered safety questions.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Reported school incident categories.",
+    "after": "Types of incidents schools reported.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Historical collisions within 200 m.",
+    "after": "Past traffic crashes within 200 meters of schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Inspection violations; cafeterias may be shared.",
+    "after": "Reported inspection violations. Some schools share cafeterias.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "From search to decision",
+    "after": "Find, compare and check",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Search by name, ZIP or borough.",
+    "after": "Search by name, ZIP code or borough.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Review school and neighborhood context.",
+    "after": "Read school and neighborhood records.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Check sources, periods and gaps.",
+    "after": "Check dates, sources and missing information.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Find schools by name, ZIP code or grade.",
+    "after": "Start with a school name, ZIP code or grade.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Use the map and filters to explore local records and save schools that interest you.",
+    "after": "Use the map to find nearby schools and add the ones you want to compare.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Shortlist</h3>",
+    "after": "Save schools</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Filter by borough, district, grade and school type. ZIP searches use postal codes; optional address searches cover 1 km in a straight line, not walking distance.",
+    "after": "Narrow your results by borough, district, grade or school type. Search near an address to find schools within 1 km (about 0.6 miles) in a straight line, not along a walking route.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Explore historical traffic within 200 m of a school, district boundaries and historical school zones. Numbered map clusters count schools, not risk.",
+    "after": "View past traffic records, district boundaries and historical school zones. A numbered circle shows how many schools are grouped together, not a safety score.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Open a school’s record to see its address, grade range, reported measures, dates and sources. Select up to four schools to compare.",
+    "after": "Open a school record to check its address, grades, available records and dates. Add up to four schools to compare.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Historical zones do not determine eligibility. Verify admissions and programs.",
+    "after": "Check current admission rules and programs with the school. Historical zones do not establish eligibility.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "No matching suggestions. Apply filters to see full results.",
+    "after": "No suggestions match yet. Try a shorter name or choose Apply filters.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Suggestions unavailable. Apply filters to search.",
+    "after": "Suggestions could not load. You can still choose Apply filters to search.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Source-linked records",
+    "after": "Records with source information",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Details</button>",
+    "after": ">View record</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "STEM directory mention",
+    "after": "STEM programs listed in directory",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Entering grade<",
+    "after": ">Your child’s entering grade<",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Reset</button>",
+    "after": ">Clear filters</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Address lookup sends the entered address to NYC Planning.",
+    "after": "If you agree, we send the address to NYC Planning to find its location.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Select Compare to save a school to your shortlist.",
+    "after": "Choose Add to comparison to save a school for later.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Both</button>",
+    "after": ">Map and list</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Share filters</button>",
+    "after": ">Share map filters</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Results width <input",
+    "after": "List width <input",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">200 m</button>",
+    "after": ">200 m radius</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": ">Evidence</label>",
+    "after": ">Records to display</label>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "No matching mapped schools. Try a shorter name, a nearby ZIP or fewer filters. Private-school coverage is incomplete.",
+    "after": "No mapped schools match this search. Try a shorter name, a nearby ZIP code or fewer filters. Some schools, especially private schools, are not in this map.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "No results to display.",
+    "after": "No mapped schools match yet.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "map point pending",
+    "after": "location not yet matched",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Review schools without reconciled coordinates",
+    "after": "See schools without a verified map location",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Unable to load schools. <button id=\"retry\">Retry</button>",
+    "after": "We couldn’t load schools. Your filters are still here. <button id=\"retry\">Try again</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Share public filters and the active evidence layer. Searches, addresses, coordinates and school selections are excluded.",
+    "after": "This link includes the borough, school type, grade and map layer you selected, when set. It does not include your search text, address, coordinates or saved schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": " Copy the selected link manually.",
+    "after": " We couldn’t copy automatically. Copy the selected link yourself.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Descending reported guardian agreement percentage (not school quality)",
+    "after": "Highest reported guardian agreement first (not a school rating)",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Descending observed-measure index (not school quality)",
+    "after": "Highest relative measure index first (not a school rating)",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Choose two to four schools.",
+    "after": "Choose two to four schools you want to learn more about.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Review six measures together, spot missing records and check what each school can tell you.",
+    "after": "See their records together, find missing information and check what you still need to ask.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Check matching dates",
+    "after": "Compare records from the same period",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Check definitions and the number of students or responses behind each figure before comparing.",
+    "after": "Check what was counted and how many students or survey responses the numbers represent.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Spot missing records",
+    "after": "See what is missing",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Check available evidence for each school, including traffic, incidents, air quality and guardian surveys.",
+    "after": "Check which records are available for each school, including traffic, incidents, air quality and family surveys.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Plan your next step",
+    "after": "Decide what to check next",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "The final choice belongs to your family.",
+    "after": "",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Missing records are unknown, not zero. Compare evidence, not rankings.",
+    "after": "Missing records do not mean zero incidents. These are records, not school rankings.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Build a comparison",
+    "after": "Choose schools",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": ">Find school</button>",
+    "after": ">Search schools</button>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Browse the loaded school cards.",
+    "after": "Browse schools or search by name.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Loading comparison…",
+    "after": "Loading records for your selected schools…",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Data completeness",
+    "after": "Measures reported (out of 6)",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Six observed evidence measures",
+    "after": "Six types of reported records",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Selected schools: safety indicators and STEM opportunities",
+    "after": "Selected schools: reported measures and STEM directory mentions",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Comparison could not load. Check your connection or review the selected schools.",
+    "after": "We couldn’t load the comparison. Your selected schools have not changed. Try again or remove a school and choose another.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Retry comparison",
+    "after": "Try comparison again",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "School details unavailable",
+    "after": "School record could not load",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "`${catalog.schools.length} loaded",
+    "after": "`${catalog.schools.length} shown",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "No matching schools. Try a shorter name, an address or a ZIP.",
+    "after": "No schools match this search. Try a shorter name, a school address or a ZIP code.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "Browse the school cards horizontally.",
+    "after": "Scroll sideways or use Previous and Next to browse schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "results.textContent = 'School catalog unavailable. Search again to retry.';",
+    "after": "results.innerHTML = '<p role=\"alert\">We couldn’t load the school list. Your search and selected schools have not changed.</p><button type=\"button\" class=\"secondary\" id=\"retry-picker\">Try again</button>';\n            $('#retry-picker').addEventListener('click',()=>loadPicker(pickerQuery),{once:true});",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison-picker.js",
+    "before": "Catalog unavailable",
+    "after": "School list unavailable",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/school-search.js",
+    "before": "toast('Removed from comparison');",
+    "after": "toast(`School removed. ${chosen.length} of 4 selected.`);",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/school-search.js",
+    "before": "toast('Added to comparison');",
+    "after": "toast(`School added. ${chosen.length} of 4 selected.${chosen.length===1?' Add one more to compare.':''}`);",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/school-search.js",
+    "before": "✓ Added / remove",
+    "after": "Remove from comparison",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/shared/school-search.js",
+    "before": " : 'Compare'",
+    "after": " : 'Add to comparison'",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Know what to ask.",
+    "after": "Check which records are available",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "School intelligence",
+    "after": "School record",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Observed evidence",
+    "after": "Reported records",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "STEM directory mentions",
+    "after": "STEM programs listed in the directory",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Official-source evidence snapshot",
+    "after": "Historical records from public sources",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Coordinate source",
+    "after": "Map location source",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Only reported school information is displayed. An omitted program or measure is not evidence of absence.",
+    "after": "We show only the information available in the records. A missing program or measure does not mean it is absent.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Review methodology and coverage",
+    "after": "Check research methods and coverage",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Visit guide downloaded.",
+    "after": "Visit guide download started.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "    try {\n        let s = await api('schools/' + encodeURIComponent(id));",
+    "after": "    dialog.innerHTML = '<div class=\"drawer-head\"><h2 id=\"detail-title\">Opening school record</h2><button class=\"secondary\" id=\"close\" aria-label=\"Close school details\">×</button></div><p role=\"status\">Loading the school’s reported records…</p>';\n    if (!dialog.open) dialog.showModal();\n    dialog.scrollTop = 0;\n    try {\n        let s = await api('schools/' + encodeURIComponent(id));",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "        if (e === epoch && req === detailEpoch)\n            toast('School details unavailable. Try again.');",
+    "after": "        if (e === epoch && req === detailEpoch && dialog.open) {\n            dialog.innerHTML = '<div class=\"drawer-head\"><h2 id=\"detail-title\">School record unavailable</h2><button class=\"secondary\" id=\"close\" aria-label=\"Close school details\">×</button></div><p role=\"alert\">We couldn’t open this school’s record. Try again or close this window to return to your results.</p><button type=\"button\" id=\"retry-detail\">Try again</button>';\n            $('#retry-detail').addEventListener('click',()=>detail(id),{once:true});\n            $('#retry-detail').focus();\n        }",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Match school identifiers, document reporting periods and check coverage before combining public records.",
+    "after": "Match school IDs, check which dates the records cover and identify missing information before combining records.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Official source directory",
+    "after": "Find original public records",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Coverage and data provenance",
+    "after": "Which schools have records, and where they come from",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Reporting completeness varies across measures and school sectors. These counts describe the frozen research catalog, not school quality or comparative safety.",
+    "after": "Some records are available for more schools than others. These counts describe our historical dataset, not school quality or safety.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "How indices work",
+    "after": "How the proposed index works",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "What each indicator measures",
+    "after": "What each measure tells you",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Compare like periods. Missing evidence is unknown, not zero; verify current details with the school.",
+    "after": "Compare records from the same period. Missing information does not mean zero incidents. Check current details with the school.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "No account is needed. Shortlists use public school IDs in this browser; searches and addresses aren't saved in browser storage. Address lookup goes to NYC Planning; visible map tiles come from OpenStreetMap. Server retention still needs review before release.",
+    "after": "You do not need an account. Your saved school IDs stay in this browser. We do not save search text or addresses in browser storage. If you agree to an address lookup, the address goes to NYC Planning. Street map images come from OpenStreetMap. Server log retention still needs review before release.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Weighted contributions",
+    "after": "How each measure adds to the example score",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Each bar shows points contributed toward its maximum weight.",
+    "after": "Each bar shows the points the example input contributes out of the maximum for that measure.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Acquire</h3>",
+    "after": "Collect records</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Reconcile</h3>",
+    "after": "Match schools</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Validate</h3>",
+    "after": "Check the data</h3>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Find a publisher or measure",
+    "after": "Search by publisher or topic",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "Search sources, e.g. traffic",
+    "after": "Try traffic or school survey",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "How the proposed model works",
+    "after": "Learn how the proposed model works",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "What each measure can tell families",
+    "after": "Learn what each type of record can tell you",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "Where records are missing and why",
+    "after": "Check which records are missing and why",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "Find original records and reporting dates",
+    "after": "Find original records and dates",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "What is verified and what remains pending",
+    "after": "See what we checked and what still needs review",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/editorial-layout.js",
+    "before": "Choose a topic to open its dedicated research page.",
+    "after": "Choose a topic to read it on its own, or open the complete document.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Evidence quality &amp; release status",
+    "after": "What records are available?",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Know what information is available.",
+    "after": "Check how much information is available.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Unmapped identities",
+    "after": "School records without a map point",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Publisher families",
+    "after": "Groups of public sources",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Checking frozen snapshot…",
+    "after": "Checking the historical dataset…",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Coverage is not school quality.",
+    "after": "Having more records does not mean a school is better or safer.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Figures shown from the bundled historical snapshot; the statistics service is unavailable.",
+    "after": "We’re showing figures from the included historical dataset because the statistics service could not load.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Geographic sensitivity",
+    "after": "How distance changes the traffic counts",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/release-experience.js",
+    "before": "Not adjusted for exposure; changes do not establish changes in school safety.",
+    "after": "These counts do not account for how many people walk or drive nearby. A change in count does not prove a change in school safety.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/startup.js",
+    "before": "Connecting to the school catalog…",
+    "after": "Loading school records…",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/startup.js",
+    "before": "School catalog unavailable",
+    "after": "School records are unavailable",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/startup.js",
+    "before": "The service could not be reached. Try again to reconnect.",
+    "after": "We couldn’t load the school records. Check your connection and try again.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/startup.js",
+    "before": "Map background unavailable; school search is still available.",
+    "after": "The map background could not load. You can still search for schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/routing.js",
+    "before": "Invalid school profile link, or evidence mode required.",
+    "after": "We couldn’t open this school link. Search by school name to find its record.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/routing.js",
+    "before": "No matching sources. Try a different term.",
+    "after": "No sources match. Try a different topic or publisher name.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/family-decisions.js",
+    "before": "Evidence summary downloaded.",
+    "after": "Evidence summary download started.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/family-decisions.js",
+    "before": "Automatic copy unavailable. Copy the selected link manually.",
+    "after": "We couldn’t copy automatically. Copy the selected link yourself.",
+    "occurrences": 2
+  },
+  {
+    "file": "frontend/js/features/family-decisions.js",
+    "before": "Consult the Scholytics Methodology & Data Sources",
+    "after": "See Scholytics Research & Methodology",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/catalog-state.js",
+    "before": "Location markers show schools; numbered clusters show school counts. Select an evidence measure to view its index or reported percentage.",
+    "after": "Each marker is a school. Numbered circles group schools. Choose a type of record to see its relative index or reported percentage.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/catalog-state.js",
+    "before": "Clusters count schools.",
+    "after": "Numbered circles count schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/catalog-state.js",
+    "before": "Reported guardian agreement percentage, not a percentile or predicted safety.",
+    "after": "Share of responding guardians who agreed, not a prediction of safety.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/shared/catalog-state.js",
+    "before": "Relative measure index only (0-100), not school quality or predicted safety.",
+    "after": "Relative index (0–100) for this measure only, not a school rating or safety prediction.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/map-engine.js",
+    "before": "Boundary layer unavailable",
+    "after": "Map boundaries could not load. You can still search for schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/neighborhood-preview.js",
+    "before": "School preview unavailable. Select another borough to retry.",
+    "after": "School preview could not load. Choose a borough to try again.",
+    "occurrences": 1
+  },
+  {
+    "file": "web/index.html",
+    "before": "Explore New York City schools, compare historical evidence and understand the research behind the records.",
+    "after": "Find NYC schools by grade or location, compare historical records, and check the public sources and limits behind the research.",
+    "occurrences": 1
+  },
+  {
+    "file": "web/index.html",
+    "before": "v=14.5.0",
+    "after": "v=14.5.1",
+    "occurrences": 2
+  },
+  {
+    "file": "web/index.html",
+    "before": "Loading school catalog…",
+    "after": "Loading school records…",
+    "occurrences": 1
+  },
+  {
+    "file": "web/index.html",
+    "before": "Enable JavaScript to use the interactive catalog.",
+    "after": "Turn on JavaScript to search and compare schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Find schools. Compare what is known.",
+    "after": "Find schools. Compare records.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Scholytics brings school and neighborhood records into one place, so you can find schools and compare the information available about them.",
+    "after": "Scholytics brings school and neighborhood records together to help you find and compare schools.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/home.js",
+    "before": "Review six kinds of records: child pedestrian injuries and deaths, school incidents, traffic crashes, family safety surveys, cafeteria inspections and local air quality.",
+    "after": "Review child pedestrian injuries and deaths, school incidents, traffic crashes, family safety surveys, cafeteria inspections and local air quality.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/comparison.js",
+    "before": "Compare records from the same period",
+    "after": "Check matching dates",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Your child’s entering grade",
+    "after": "Entering grade",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "If you agree, we send the address to NYC Planning to find its location.",
+    "after": "Address lookup sends the address to NYC Planning only after you agree.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/map-engine.js",
+    "before": "    // Address choices and school details share one dialog:",
+    "after": "    if (!window.confirm('Send the address you entered to NYC Planning GeoSearch to find nearby schools? You can cancel and search by school name or ZIP code instead.')) return;\n    // Address choices and school details share one dialog:",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "    dialog.innerHTML = '<div class=\"drawer-head\"><h2 id=\"detail-title\">Opening school record",
+    "after": "    currentDetailSchool = null;\n    dialog.innerHTML = '<div class=\"drawer-head\"><h2 id=\"detail-title\">Opening school record",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "        dialog.scrollTop = 0;\n        motion(dialog",
+    "after": "        dialog.scrollTop = 0;\n        const title = dialog.querySelector(\"#detail-title\");\n        title.tabIndex = -1;\n        title.focus({preventScroll:true});\n        motion(dialog",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "All six observations are present. Their scope and reporting dates still matter.",
+    "after": "All six measures have records. Check what they cover and their dates.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "of six observations are not reported in this snapshot. Missing evidence is not zero.",
+    "after": "of six measures have no reported record in this dataset. Missing does not mean zero.",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/school-details.js",
+    "before": "Coverage is not a safety score. Solid segments are reported; striped segments are missing.",
+    "after": "This shows available records, not safety. Solid bars mean reported; striped bars mean missing.",
+    "occurrences": 1
+  },
+  {
+    "file": "web/api-reference.html",
+    "before": "Scholytics exposes JSON endpoints for evidence discovery, including an opt-in address lookup. Access is governed by the deployment operator. This release serves historical aggregate evidence only.",
+    "after": "For developers: these endpoints return school records and historical aggregate data in JSON. Address lookup requires consent. The deployment operator controls access.",
+    "occurrences": 1
+  },
+  {
+    "file": "web/api-reference.html",
+    "before": "Back to school discovery",
+    "after": "Return to Scholytics",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/routing.js",
+    "before": "    enhanceReleasePage(p);",
+    "after": "    // Keep the next action in the actual reading and keyboard order, before supporting detail.\n    const lead = main.querySelector(\".landing-copy > .landing-lead\");\n    const actions = main.querySelector(\".landing-copy > :is(.action-row,.map-landing-actions,.research-banner-actions)\");\n    if (lead && actions) lead.after(actions);\n    enhanceReleasePage(p);",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "                if (e === epoch && $('#research-summary'))\n                    $('#research-summary').textContent = 'Snapshot audit unavailable';",
+    "after": "                if (e === epoch && $('#research-summary')) {\n                    $('#research-summary').innerHTML = '<p role=\"alert\">We couldn’t load the research checks. <button type=\"button\" class=\"secondary small\" data-retry-research>Try again</button></p>';\n                    if ($('#evidence-coverage')) $('#evidence-coverage').innerHTML = '<p role=\"alert\">Coverage records could not load. <button type=\"button\" class=\"secondary small\" data-retry-research>Try again</button></p>';\n                }",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/methodology.js",
+    "before": "            $('#sources').textContent = 'Source inventory unavailable. Try again.';\n            $('#source-summary').textContent = 'Acquisition status unavailable.';",
+    "after": "            $('#sources').innerHTML = '<p role=\"alert\">We couldn’t load the original source list. <button type=\"button\" class=\"secondary small\" data-retry-research>Try again</button></p>';\n            $('#source-summary').textContent = 'Source status could not load.';\n            if ($('#research-summary')) $('#research-summary').innerHTML = '<p role=\"alert\">Research checks could not load. <button type=\"button\" class=\"secondary small\" data-retry-research>Try again</button></p>';\n            if ($('#evidence-coverage')) $('#evidence-coverage').innerHTML = '<p role=\"alert\">Coverage records could not load. <button type=\"button\" class=\"secondary small\" data-retry-research>Try again</button></p>';",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/routing.js",
+    "before": "    if (b.hasAttribute('data-clear-sources') && main.dataset.page==='method') {",
+    "after": "    if (b.hasAttribute('data-retry-research') && main.dataset.page==='method') {\n        render({preserveScroll:true});return;\n    }\n    if (b.hasAttribute('data-clear-sources') && main.dataset.page==='method') {",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/routing.js",
+    "before": "method:'Review research measures, source records, limitations and the team.'",
+    "after": "method:'Read research methods, original sources, reporting dates and limitations.'",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "Evidence coverage:</span>",
+    "after": "Measures reported:</span>",
+    "occurrences": 1
+  },
+  {
+    "file": "frontend/js/features/explore.js",
+    "before": "<span>${esc(indexLabel)}:</span> <b>${index == null ? 'N/A'",
+    "after": "<span>${esc(indexLabel)}:</span> <b>${index == null ? 'Not reported'",
+    "occurrences": 1
+  }
+]

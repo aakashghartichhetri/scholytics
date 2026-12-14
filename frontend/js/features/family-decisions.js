@@ -1,7 +1,7 @@
 // Family decision tools. Share only public identifiers, and only on explicit request.
 // No family profile, search terms, address, dates or research composite are included.
 function comparisonShareTools() {
-    return `<button type="button" class="secondary small" id="share-evidence-comparison">Share comparison</button><button type="button" class="secondary small" id="print-evidence-comparison">Print report</button><button class="secondary small" data-scroll="family-visit-checklist">Prepare a visit</button>`;
+    return `<button type="button" class="secondary small" id="share-evidence-comparison">Share comparison</button><button type="button" class="secondary small" id="print-evidence-comparison">Print report</button>`;
 }
 function comparisonSharePanel() {
     return `<p class="decision-caption">Share school selections, not a rating. Reports include the snapshot's reporting periods.</p><div id="comparison-share-panel" hidden><label>Comparison link<input id="comparison-share-url" type="url" readonly></label><button type="button" class="secondary small" id="copy-evidence-link">Copy link</button><p class="decision-caption">Anyone with this link can see the selected schools. It works on this site's evidence-mode deployment, not across unrelated local servers.</p><p id="comparison-share-status" role="status"></p></div>`;
@@ -55,7 +55,7 @@ document.addEventListener('click',async e=>{
         field.value=url;panel.hidden=false;field.focus();field.select();return;
     }
     try {if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(field.value);if(status.isConnected)status.textContent='Link copied.';}
-    catch {if(field.isConnected){field.focus();field.select();status.textContent='Automatic copy unavailable. Copy the selected link manually.';}}
+    catch {if(field.isConnected){field.focus();field.select();status.textContent='We couldn’t copy automatically. Copy the selected link yourself.';}}
 });
 
 // Public school profiles use only a catalog identifier; no search or family state.
@@ -77,7 +77,7 @@ function schoolEvidenceSummary(s) {
     const measures = evidenceMeasures(s);
     lines.push(`${observedCount(s)} of ${measures.length} evidence measures reported. Coverage is not a measure of school quality.`,'');
     for (const m of measures) lines.push(m.name+': '+(present(m.value)?clean(m.value):'Not reported'),m.scope,'Ask: '+m.question,'');
-    lines.push('Official sources:','NYC Public Schools: https://www.schools.nyc.gov/','NYC Open Data: https://opendata.cityofnewyork.us/','New York State Education Department: https://www.nysed.gov/','Consult the Scholytics Methodology & Data Sources for full source records and limitations.','');
+    lines.push('Official sources:','NYC Public Schools: https://www.schools.nyc.gov/','NYC Open Data: https://opendata.cityofnewyork.us/','New York State Education Department: https://www.nysed.gov/','See Scholytics Research & Methodology for full source records and limitations.','');
     return displayText(lines.join('\n'));
 }
 document.addEventListener('click', async e => {
@@ -87,11 +87,11 @@ document.addEventListener('click', async e => {
     if (button.id==='download-school-evidence') {
         const url=URL.createObjectURL(new Blob([schoolEvidenceSummary(school)],{type:'text/plain;charset=utf-8'}));
         const a=document.createElement('a');a.href=url;a.download='scholytics-school-evidence.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        status.textContent='Evidence summary downloaded.';return;
+        status.textContent='Evidence summary download started.';return;
     }
     const field=$('#school-profile-url'),panel=$('#school-profile-share');
     const link=publicProfileLink(location,school.id);if(!link||!field||!panel)return;
     if (button.id==='share-school-profile') {field.value=link;panel.hidden=false;field.focus();field.select();return;}
     try {if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(link);if(status.isConnected)status.textContent='Link copied.';}
-    catch {if(field.isConnected){field.focus();field.select();status.textContent='Automatic copy unavailable. Copy the selected link manually.';}}
+    catch {if(field.isConnected){field.focus();field.select();status.textContent='We couldn’t copy automatically. Copy the selected link yourself.';}}
 });

@@ -106,7 +106,7 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 @media print{body,main,.panel,th,td{background:white!important;color:black!important}
-header,.site-footer,#toast,.compare-picker,.compare-resources,button,.button{display:none!important}
+header,.site-footer,.footer,#toast,.compare-picker,.compare-resources,button,.button{display:none!important}
 p,.muted{color:#333!important}
 #comparison{overflow:visible}
 table{min-width:0}

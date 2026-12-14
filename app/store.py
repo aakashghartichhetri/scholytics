@@ -5,9 +5,9 @@ from pathlib import Path
 from .scoring import score
 ROOT=Path(__file__).resolve().parents[1]
 def mode():
-    m=os.getenv('SCHOLYTICS_MODE', os.getenv('GRAVITY_MODE', 'demo'))
-    if m not in ('demo','live','research','evidence'):raise RuntimeError('Invalid mode')
-    return m
+    configured=os.getenv('SCHOLYTICS_MODE', os.getenv('GRAVITY_MODE','evidence'))
+    if configured!='evidence':raise RuntimeError('Deployment package supports evidence mode only. Use the private research archive for other modes.')
+    return 'evidence'
 def path():return Path(os.getenv('SCHOLYTICS_DB', os.getenv('GRAVITY_DB', str(ROOT/'data'/f'{mode()}.sqlite3'))))
 def connect():
     c=sqlite3.connect(path(),timeout=10);c.row_factory=sqlite3.Row;c.execute('PRAGMA busy_timeout=10000');return c

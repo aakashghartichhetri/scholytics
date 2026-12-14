@@ -2,7 +2,7 @@
 // Load application mode and data, render the initial page, measure the header and animate controls.
 
 async function startApplication(event) {
-    main.innerHTML='<div class="wrap service-state"><p role="status">Connecting to the school catalog…</p></div>';
+    main.innerHTML='<div class="wrap service-state"><p role="status">Loading school records…</p></div>';
     try {
         let h = await api('health');
         if (!['demo','live','research','evidence'].includes(h.mode) || !Number.isInteger(h.schools) || h.schools<0) throw Error('Invalid catalog response');
@@ -21,7 +21,7 @@ async function startApplication(event) {
         }
         catch {
             geo = null;
-            toast('Map background unavailable; school search is still available.');
+            toast('The map background could not load. You can still search for schools.');
         }
         ;
         chosen = chosen.filter(id => mode === 'demo' ? id.startsWith('DEMO-') : !id.startsWith('DEMO-'));
@@ -32,7 +32,7 @@ async function startApplication(event) {
     catch {
         $('#status').textContent = 'Data service unavailable';
         mode='unknown';
-        main.innerHTML = '<section class="wrap service-state"><div class="eyebrow">Connection interrupted</div><h1>School catalog unavailable</h1><p role="alert">The service could not be reached. Try again to reconnect.</p><button id="retry-start" type="button">Try again</button></section>';
+        main.innerHTML = '<section class="wrap service-state"><div class="eyebrow">Connection interrupted</div><h1>School records are unavailable</h1><p role="alert">We couldn’t load the school records. Check your connection and try again.</p><button id="retry-start" type="button">Try again</button></section>';
         $('#retry-start').addEventListener('click',startApplication,{once:true});
         if(event) $('#retry-start').focus();
     }
@@ -50,11 +50,14 @@ function measureChrome() {
     const headerHeight = header.getBoundingClientRect().height;
     document.documentElement.style.setProperty('--chrome-height', `${headerHeight + status.getBoundingClientRect().height}px`);
     document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+    document.documentElement.style.setProperty('--focus-clearance', `${headerHeight + 12}px`);
+    document.documentElement.style.setProperty('--editorial-chrome', `${headerHeight + document.querySelector('footer').getBoundingClientRect().height + status.getBoundingClientRect().height}px`);
 }
 measureChrome();
 if (window.ResizeObserver) {
     const ro = new ResizeObserver(measureChrome);
     ro.observe(document.querySelector('header'));
     ro.observe($('#status'));
+    ro.observe(document.querySelector('footer'));
 }
 window.addEventListener('resize', measureChrome, { passive: true });
