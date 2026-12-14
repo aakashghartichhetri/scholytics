@@ -1,0 +1,2 @@
+// Public aggregate fallback derived from the checksum-verified bundled snapshot; never used in demo mode.
+const frozenAggregates = {"quality": {"mapped": 1394, "unmapped": 42, "complete": 1076, "coverage": {"child": 1394, "incidents": 1381, "cafeteria": 1165, "traffic": 1394, "air": 1393, "survey": 1214}, "source_families": 16, "traffic_period": "2023–2025", "snapshot_sha256": "c739b4d10baba18425d9fa979da989f2890db473f528e9857a6f4afa9aef8e2b"}, "traffic": {"crashes": 273484, "pedestrians": 30142}};

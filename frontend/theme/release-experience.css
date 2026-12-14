@@ -1,0 +1,94 @@
+/* Release 12: accessible research tools, without changing the approved header. */
+.release-panel{padding:clamp(16px,2.5vw,30px);margin:18px auto;max-width:1450px;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
+.release-panel h2,.release-panel h3{margin:0 0 10px}.release-panel p{max-width:100ch}.quality-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.quality-stats>div{display:grid;gap:4px;padding:14px;border:1px solid var(--border);border-radius:8px}.quality-stats strong{font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums;color:var(--ice)}.quality-stats span{color:var(--muted)}.quality-coverage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:18px 0}.quality-coverage>div{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:4px 8px;align-items:center}.quality-coverage progress{grid-column:1;grid-row:2;width:100%;accent-color:var(--cyan);height:12px}.quality-coverage b{grid-column:2;grid-row:2;text-align:right;font-size:14px}.release-citation{display:block;width:100%;max-width:100%;resize:vertical;color:var(--text);background:var(--bg);border:1px solid var(--border);padding:10px;border-radius:5px}.history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.history-grid article{padding:12px;border:1px solid var(--border);border-radius:6px}.history-grid h4{margin:0 0 10px}.historical-row{display:grid;grid-template-columns:45px minmax(0,1fr) minmax(30px,auto);gap:8px;align-items:center;margin:8px 0}.history-track{background:#344956;border-radius:3px;height:10px}.history-track i{display:block;background:var(--cyan);height:100%;border-radius:3px}.guide-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.guide-form label{display:grid;gap:6px;flex:1 1 200px}.guide-result{margin-top:12px;overflow-wrap:anywhere}.guide-result button{margin:5px}.release-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--border);padding:20px 0}.release-footer>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.release-footer h2{font-size:16px;margin:0 0 4px}:focus-visible:not(.footer *){outline:3px solid #82eaff!important;outline-offset:3px}.release-panel .tablewrap{overflow-x:auto;max-width:100%}
+@media(max-width:700px){.quality-stats,.quality-coverage{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-coverage{grid-template-columns:1fr}.release-footer{grid-template-columns:1fr}.release-panel{margin-inline:var(--pad);}.guide-form{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media print{.release-footer,.guide-form,.copy-release-citation{display:none!important}.release-panel,.history-grid article{break-inside:avoid;color:#111;background:white}.quality-stats strong,.release-panel a{color:#124568}.history-track{print-color-adjust:exact}.history-track i{background:#126481}}
+
+.language-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.language-notes article{border:1px solid var(--border);padding:12px;border-radius:6px}.language-notes h4{margin:0 0 8px}
+
+/* Official approved logo artwork, shared across every route. */
+header{background:#071522}
+header .masthead-brand picture{display:block;max-width:100%}
+.site-footer{background:#071522}
+.footer-grid>.brand img{width:min(260px,75vw);height:auto;display:block;max-width:100%}
+@media print{header{display:flex!important;position:static!important;background:white!important;border:0!important;min-height:0!important;padding:0 0 12pt!important;backdrop-filter:none!important}header nav,.mobile-dock{display:none!important}header .masthead-brand img{width:240px!important;height:auto!important}}
+
+
+/* Mobile refinement for the guided research panel on the Explorer page. */
+.release-panel .eyebrow{margin-bottom:10px}
+.release-panel h2{line-height:1.12}
+.guide-form label{font-weight:600}
+.guide-form input,.guide-form select{min-height:50px;width:100%}
+.guide-form button{min-height:52px}
+
+@media screen and (max-width:700px){
+  .release-panel{
+    padding:16px;
+    border-radius:12px;
+  }
+  .release-panel .eyebrow{
+    margin-bottom:8px;
+  }
+  .release-panel h2{
+    margin-bottom:10px;
+    font-size:clamp(22px,7vw,32px);
+  }
+  .release-panel p{
+    margin:0 0 16px;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .guide-form{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  .guide-form label{
+    gap:8px;
+    font-size:15px;
+  }
+  .guide-form input,
+  .guide-form select{
+    min-height:48px;
+    padding:10px 14px;
+    font-size:16px;
+    border-radius:10px;
+  }
+  .guide-form button{
+    width:100%;
+    min-height:50px;
+    justify-content:center;
+    border-radius:12px;
+    font-size:16px;
+  }
+  .guide-result{
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.45;
+  }
+}
+
+@media screen and (max-width:420px){
+  .release-panel{
+    padding:14px;
+    margin-inline:10px;
+  }
+  .release-panel h2{
+    font-size:clamp(20px,6.8vw,28px);
+  }
+  .release-panel p{
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  .guide-form{
+    gap:12px;
+  }
+  .guide-form label{
+    font-size:14px;
+  }
+  .guide-form input,
+  .guide-form select,
+  .guide-form button{
+    min-height:46px;
+  }
+}

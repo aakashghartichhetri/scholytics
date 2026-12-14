@@ -4,6 +4,7 @@
     "js/shared/utilities.js",
     "js/components/navigation.js",
     "js/shared/school-search.js",
+    "js/shared/frozen-aggregates.js",
     "js/features/home.js",
     "js/features/neighborhood-preview.js",
     "js/features/explore.js",
@@ -13,6 +14,8 @@
     "js/features/comparison.js",
     "js/features/methodology.js",
     "js/features/family-decisions.js",
+    "js/features/release-experience.js",
+    "js/features/editorial-layout.js",
     "js/routing.js",
     "js/startup.js"
   ],
@@ -29,6 +32,16 @@
     "theme/brand-motion.css",
     "theme/workspace-refinements.css",
     "theme/landing.css",
-    "theme/mobile-dock.css"
+    "theme/mobile-dock.css",
+    "theme/approved-layout.css",
+    "theme/release-experience.css",
+    "theme/editorial-layout.css",
+    "theme/institutional-refinement.css",
+    "theme/page-polish.css",
+    "theme/parent-release.css",
+    "theme/task-guidance.css",
+    "theme/reading-sections.css",
+    "theme/footer.css",
+    "theme/typography.css"
   ]
 }

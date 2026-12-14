@@ -1,6 +1,6 @@
 /* Compact viewports retain the desktop visual language without scaling the browser or text below its readable minimum. */
 .mobile-dock{display:none}
-@media screen and (max-width:1150px){
+@media screen and (max-width:900px){
   :root{
     --dock-height:72px;
     --dock-offset:calc(10px + env(safe-area-inset-bottom,0px));
@@ -99,7 +99,7 @@
   .landing-hero .button,.landing-hero button{padding-inline:7px}
   .split-copy{padding-inline:8px}
 }
-@media screen and (max-width:1150px) and (prefers-reduced-motion:reduce){.mobile-dock a{transition:none}}
+@media screen and (max-width:900px) and (prefers-reduced-motion:reduce){.mobile-dock a{transition:none}}
 @media print{.mobile-dock{display:none!important}body{padding-bottom:0!important}}
 
 /* Compact use-case imagery without changing the landing hero or navigation. */

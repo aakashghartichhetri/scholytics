@@ -1,0 +1,56 @@
+/* 14.4.6 — practical family decisions. Hero, header and footer unchanged. */
+@media screen {
+ main[data-page] .section-purpose {margin:0 0 12px;color:var(--muted);line-height:1.5;font-size:15px}
+ main[data-page=home] .home-screen .theme-card {min-height:0;height:auto}
+ main[data-page=home] .home-screen .theme-card > div {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px}
+ main[data-page=home] .home-screen .theme-card h3,main[data-page=home] .home-screen .theme-card p {margin:0}
+ main[data-page=home] .home-screen .theme-card .measure-question {padding-top:7px;border-top:1px solid #304351;color:#dbe6ee}
+ main[data-page=home] .home-screen .measure-action {margin-top:auto;padding-top:5px;font-size:14px;font-weight:600;color:var(--cyan)}
+ main[data-page=home] .home-screen .evidence-story .split-copy p {margin:8px 0 12px;line-height:1.5}
+ main[data-page=home] .home-screen .process,main[data-page=home] .home-screen .final-action {align-self:start}
+ main[data-page=home] .home-screen .family-use-photo {max-height:none;aspect-ratio:16/7}
+ main[data-page] .recovery-actions {display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px 12px}
+ main[data-page] .recovery-actions button {min-height:44px;flex:1 1 auto}
+ main[data-page=map] .map-page .map-guide-intro p {margin:6px 0 0}
+ main[data-page=map] .map-page .map-guide>.feature a {display:inline-block;padding-block:5px}
+ main[data-page=map] .evidence-guide-panel .guide-form button {justify-self:stretch}
+ main[data-page=map] .guide-result {overflow-wrap:anywhere}
+ main[data-page=map] .guide-result > button {min-height:44px;white-space:normal;max-width:100%}
+ main[data-page=compare] .compare-picker > .section-purpose {margin:8px 0 12px}
+ main[data-page=compare] .comparison-reading-guide {display:grid;gap:0;margin:8px 0}
+ main[data-page=compare] .comparison-reading-guide > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:12px;border-bottom:1px solid #304351;padding:9px 0}
+ main[data-page=compare] .comparison-reading-guide > div:last-child {border-bottom:0}
+ main[data-page=compare] .comparison-reading-guide dt {font-weight:650;color:var(--text)}
+ main[data-page=compare] .comparison-reading-guide dd {margin:0;color:var(--muted);line-height:1.45}
+ main[data-page=compare] .catalog-panel #picker-results:has(.picker-option:nth-child(5)) .picker-option {min-height:0}
+ main[data-page=method] .source-search-tools button {min-height:44px}
+ main[data-page=method] .source-search-tools p {flex-basis:100%}
+ main[data-page=method] .method-explain > p {max-width:95ch;line-height:1.5}
+ main[data-page] :is(.tablewrap,.table-scroll) {max-width:100%;overflow-x:auto}
+}
+@media screen and (max-width:767px) {
+ main[data-page=home] .home-screen .theme-card {grid-template-columns:minmax(76px,25%) minmax(0,1fr)}
+ main[data-page=home] .home-screen .theme-card > div {padding:12px}
+ main[data-page=home] .home-screen .theme-card img {align-self:stretch;height:100%}
+ main[data-page] .section-purpose,main[data-page=home] .home-screen .theme-card p {font-size:15px}
+ main[data-page=map] .map-page .map-guide>.feature {display:block;padding:12px}
+ main[data-page=map] .map-page .map-guide>.feature h3 {margin:5px 0}
+ main[data-page=map] .map-page .map-guide>.feature a {min-height:44px;display:inline-flex;align-items:center}
+ main[data-page=map] .map-page #filters label,main[data-page=map] .map-page #filters .map-search-control {min-width:0}
+ main[data-page=map] .map-page #filters :is(input,select),main[data-page=compare] #picker-form input,main[data-page=method] #source-query {font-size:16px;min-height:44px}
+ main[data-page=compare] .comparison-reading-guide > div {grid-template-columns:1fr;gap:3px}
+ main[data-page=method] .source-search-tools {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ main[data-page=method] .source-search-tools input {width:100%;max-width:none}
+ main[data-page=method] .source-search-tools button {justify-self:start}
+ main[data-page=method] .source-search-tools p {font-size:14px}
+}
+@media screen {
+ main[data-page=home] .home-screen .visit-next-steps {border-top:1px solid #304351;padding-top:10px;display:grid;gap:6px;align-content:start}
+ main[data-page=home] .home-screen .visit-next-steps h3,main[data-page=home] .home-screen .visit-next-steps p {margin:0;line-height:1.45}
+ main[data-page=compare] .comparison-evidence-next {font-size:14px;line-height:1.45;margin:6px 0;color:var(--muted);overflow-wrap:anywhere}
+ main[data-page=compare] .overview-schools article button {min-height:44px;white-space:normal;width:100%;margin-top:auto}
+}
+@media screen and (max-width:767px) {
+ main[data-page=compare] .overview-schools {grid-template-columns:minmax(0,1fr)}
+ main[data-page=home] .home-screen .visit-next-steps a {text-decoration:underline;text-underline-offset:3px}
+}

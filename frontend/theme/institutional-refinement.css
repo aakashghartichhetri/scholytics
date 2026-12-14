@@ -1,0 +1,60 @@
+/* Institutional finishing layer. The approved logo, header and desktop dimensions are unchanged. */
+@media screen {
+  :root { --focus-clearance: 118px; scroll-padding-top:var(--focus-clearance); }
+  body { background:#090f16; }
+  main[data-page] :is(.panel,.map-filter-panel,.landing-summary,.release-panel,.home-capabilities,.editorial-reading-nav) { border-color:#304757; background-image:linear-gradient(155deg,#14212c 0%,#101820 45%,#0e151d 100%); }
+  main[data-page] .landing-hero { box-shadow:0 12px 30px #00000022; border-color:#3b566a; }
+  main[data-page] .landing-hero h1 { letter-spacing:-.025em; }
+  main[data-page] :is(h2,h3) { text-wrap:pretty; }
+  main[data-page] :is(.cap-card,.theme-card,.source,.picker-option,.chapter-link,.editorial-reading-links a,.map-guide>.feature) { border-color:#344e60; box-shadow:0 3px 10px #00000012; }
+  main[data-page] :is(.cap-card,.theme-card,.source,.picker-option,.chapter-link,.editorial-reading-links a) { transition:background-color 150ms ease,border-color 150ms ease,box-shadow 150ms ease; }
+  main[data-page] :is(.cap-card,.theme-card,.source,.picker-option,.chapter-link,.editorial-reading-links a):focus-within { border-color:var(--ice); box-shadow:0 0 0 1px var(--ice); }
+  main[data-page] :is(.theme-card,.chapter-link,.editorial-reading-links a):is(:hover,:focus-visible) { text-decoration:none; }
+  main[data-page] :is(.chapter-link,.editorial-reading-links a)[aria-current=page] { border-color:var(--cyan); box-shadow:inset 0 -3px 0 var(--cyan); }
+  :is(button,.button,input,select,textarea) { border-radius:6px; }
+  button:disabled { box-shadow:none; }
+  :is(button,.button):not(:disabled):active { box-shadow:inset 0 0 0 2px #0004; }
+  main[data-page] :is(input,select,textarea):focus { border-color:var(--ice); }
+  main[data-page] :is(input,select,textarea,button,[tabindex],a) { scroll-margin-block:8px; }
+  main[data-page] :is(.quality-stats strong,.scene-facts b,.historical-row,.coverage-table td,.calc-total,.result-range) { font-variant-numeric:tabular-nums; }
+  main[data-page] :is(.bar,.history-track) { border-radius:5px; }
+  main[data-page] .quality-coverage progress { accent-color:var(--cyan); }
+  #comparison table tbody tr:not(.section):nth-child(even) td { background-color:#15232d50; }
+  #comparison table tbody tr.studio-difference td { box-shadow:inset 0 -1px 0 #40cbe765; }
+  #results .school:focus-within { border-color:var(--cyan); }
+  #results[aria-busy=true] { cursor:progress; }
+  footer a:hover,footer a:focus-visible { color:var(--ice); }
+  .high-contrast main[data-page] :is(.panel,.map-filter-panel,.landing-summary,.release-panel,.home-capabilities,.editorial-reading-nav,.cap-card,.theme-card,.source,.picker-option,.chapter-link) { border-color:var(--border); }
+}
+@media screen and (hover:hover) {
+  main[data-page] :is(.cap-card,.theme-card,.source,.picker-option,.chapter-link,.editorial-reading-links a):hover { border-color:#59b9cf; box-shadow:0 4px 18px #0004; }
+  #comparison table tbody tr:not(.section):hover td { background-color:#17313e80; }
+}
+@media (prefers-reduced-motion:reduce) { main[data-page] :is(.cap-card,.theme-card,.source,.picker-option,.chapter-link,.editorial-reading-links a) { transition:none; } }
+
+/* Shared masthead: preserve approved artwork and routes, align to institutional footer. */
+@media screen {
+  header { background:#041222; border-bottom:1px solid #344956; box-shadow:0 5px 18px #0002; backdrop-filter:none; }
+  header .masthead-brand { border:0; }
+  header .masthead-brand:focus-visible { outline-offset:4px; border-radius:3px; }
+  header nav a { position:relative; color:#d0dbe4; font-weight:600; letter-spacing:.005em; border-bottom:0; padding-inline:8px; justify-content:center; transition:color 160ms ease; }
+  header nav a::after { content:""; position:absolute; left:8px; right:8px; bottom:0; height:2px; border-radius:2px; background:var(--cyan); transform:scaleX(0); transform-origin:center; transition:transform 180ms ease; }
+  header nav a[aria-current=page] { color:var(--ice); }
+  header nav a[aria-current=page]::after { transform:scaleX(1); }
+  header nav a:focus-visible { color:var(--ice); outline-offset:2px; border-radius:3px; }
+  @media (hover:hover) { header nav a:hover { color:#fff; } }
+}
+@media screen and (min-width:901px) {
+  header { padding-inline:max(var(--pad),calc((100% - 1500px) / 2)); }
+  header nav { gap:clamp(4px,1.25vw,22px); }
+}
+@media screen and (min-width:901px) and (max-width:960px) {
+  header { gap:12px; }
+  header nav { gap:2px; }
+  header nav a { padding-inline:2px; }
+  header nav a::after { left:2px; right:2px; }
+}
+@media screen and (max-width:900px) {
+  header { justify-content:center; padding-top:calc(10px + env(safe-area-inset-top,0px)); padding-bottom:10px; }
+}
+@media (prefers-reduced-motion:reduce) { header nav a,header nav a::after { transition:none; } }

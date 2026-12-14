@@ -1,0 +1,93 @@
+/* Scholytics 14.5.3 — shared responsive reading system.
+   One hierarchy, four primary text colors, and a common spacing rhythm.
+   Native map graphics, illustrations and external map tiles are not HTML text. */
+:root {
+  --type-h1:48px; --type-h2:35px; --type-h3:25px; --type-h4:16px;
+  --type-p:14px; --type-min:14px; --type-max:48px;
+  --reading-title:#f1f5f9; --reading-accent:#83e5f5;
+  --reading-secondary:#b9d9f5; --reading-body:#dbe6ef;
+  --reading-muted:#a6b7c6; --reading-note:#f0d39b;
+  --rhythm:12px; --paragraph-gap:8px; --panel-pad:24px;
+}
+@media screen and (min-width:768px) and (max-width:1023px) {
+  :root { --type-h1:40px; --type-h2:30px; --type-h3:22px; --panel-pad:18px; }
+}
+@media screen and (max-width:767px) {
+  :root { --type-h1:30px; --type-h2:24px; --type-h3:20px; --type-h4:16px;
+    --type-p:14px; --type-min:13px; --type-max:30px; --panel-pad:14px; }
+}
+@media screen and (max-width:359px) {
+  :root { --type-p:13px; --panel-pad:12px; }
+}
+h1 { font-size:var(--type-h1)!important; line-height:1.15!important; }
+h2 { font-size:var(--type-h2)!important; line-height:1.2!important; }
+h3 { font-size:var(--type-h3)!important; line-height:1.25!important; }
+h4 { font-size:var(--type-h4)!important; line-height:1.4!important; }
+h5,h6 { font-size:var(--type-p)!important; line-height:1.4!important; }
+h1,h2,h3,h4,h5,h6 { overflow-wrap:anywhere; text-transform:none; letter-spacing:-.015em; }
+p { font-size:var(--type-p)!important; line-height:1.55!important; }
+small,sub,sup,figcaption,label,output { font-size:var(--type-min); }
+@media screen {
+  body { color:var(--reading-title); }
+  main h1 { color:var(--reading-title); }
+  main h2 { color:var(--reading-secondary); }
+  main h3 { color:var(--reading-secondary); }
+  main h4,main h5,main h6 { color:var(--reading-title); }
+  main p { color:var(--reading-body); }
+  main p strong { color:var(--reading-title); }
+  main .muted,main .small,main figcaption { color:var(--reading-muted); }
+  main a:not(.button) { color:var(--reading-accent); }
+  main a:not(.button):hover { color:#a5f3fc; text-decoration:underline; }
+  main .notice { color:var(--reading-body); }
+  main[data-page] { --reading-pad:var(--panel-pad); --reading-gap:var(--rhythm); }
+  main[data-page] .reading-section :is(h2,h3,h4) { margin-top:0; margin-bottom:var(--paragraph-gap); }
+  main[data-page] .reading-section p { margin-top:0; margin-bottom:var(--paragraph-gap); }
+  main[data-page] .reading-section p:last-child { margin-bottom:0; }
+  main[data-page] .reading-section :is(.section-purpose,.reading-intro p) { margin-bottom:var(--rhythm); }
+  main[data-page] .reading-section .eyebrow { font-size:var(--type-min); color:var(--reading-accent); }
+  main[data-page] .landing-screen { gap:var(--rhythm); margin-bottom:var(--rhythm); }
+  main[data-page] .landing-screen .landing-hero .landing-copy {
+    align-content:space-between; gap:8px; padding-block:clamp(18px,3vh,30px);
+  }
+  main[data-page] .landing-screen .landing-hero .landing-copy p {
+    font-size:var(--type-p)!important; line-height:1.55!important; margin:0;
+  }
+  main[data-page] .landing-screen .landing-hero .landing-copy>p.landing-lead { color:var(--reading-title); min-height:0; }
+  main[data-page] .landing-screen .landing-hero .landing-headline { color:var(--reading-accent); }
+  main[data-page] .landing-screen .landing-hero .landing-highlights { padding-block:10px; border-color:#83e5f566; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights h3 { color:var(--reading-accent); margin:0 0 4px; }
+  main[data-page] .landing-screen .landing-hero .landing-context h3 { color:var(--reading-secondary); margin:0 0 4px; }
+  main[data-page] .landing-screen .landing-hero .landing-context strong { color:var(--reading-accent); }
+  main[data-page] .landing-screen .landing-hero .landing-copy>p.landing-note { color:var(--reading-note); }
+  main[data-page] .landing-screen .landing-hero .landing-context + .landing-context { border-color:#83e5f54d; padding-top:8px; }
+  main[data-page] .landing-screen .landing-hero::after { background:linear-gradient(90deg,#050c14f5 0%,#050c14e0 43%,#050c14c9 68%,#050c14a0 78%,#050c1420 100%); }
+  main[data-page] .landing-screen .landing-hero :is(.button,button):hover { box-shadow:0 0 0 2px #83e5f580; }
+  .quality-stats strong, .quality-coverage b { color:var(--reading-accent); font-variant-numeric:tabular-nums; }
+  .quality-stats strong { font-size:var(--type-h3); }
+  .footer .footer-section a { font-size:var(--type-min); }
+}
+@media screen and (min-width:1100px) and (min-height:850px) {
+  main[data-page] .landing-screen .landing-hero .landing-copy p { font-size:16px!important; }
+  main[data-page] .landing-screen .landing-hero .landing-copy>p.landing-lead { font-size:17px!important; }
+}
+@media screen and (min-width:768px) and (max-height:849px) {
+  main[data-page] .landing-screen .landing-hero .landing-copy { padding-block:12px; gap:6px; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights { padding-block:8px; }
+  main[data-page] .landing-screen .landing-hero .landing-context + .landing-context { padding-top:6px; }
+}
+@media screen and (max-width:900px) {
+  main[data-page] .landing-screen .landing-hero::after { background:linear-gradient(90deg,#050c14f2,#050c14e0 62%,#050c14bb); }
+}
+@media screen and (max-width:767px) {
+  main[data-page] .landing-screen .landing-hero .landing-copy { align-content:space-between; width:100%; max-width:100%; padding-block:16px; gap:10px; }
+  main[data-page] .landing-screen .landing-hero .landing-context h3,
+  main[data-page] .landing-screen .landing-hero .landing-context p { display:block; }
+  main[data-page] .landing-screen .landing-hero .landing-context h3::after { content:none; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights { padding-block:8px; }
+}
+@media screen and (max-width:520px) {
+  main[data-page] .landing-screen .landing-hero .landing-highlights { grid-template-columns:minmax(0,1fr); gap:6px; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights>div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:center; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights>div+div { border-left:0; padding-left:0; }
+  main[data-page] .landing-screen .landing-hero .landing-highlights h3 { margin:0; }
+}

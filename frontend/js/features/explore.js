@@ -18,9 +18,9 @@ function listCard(s) {
     const indexLabel = s.display_measure === 'research' ? 'Research index' : s.display_measure === 'survey' ? 'Survey %' : 'Relative index';
     return `<article class="school" data-school-id="${esc(s.id)}">
 <div class="school-identity"><div class="school-title"><button data-detail="${esc(s.id)}">${s.research_rank ? '#' + s.research_rank + ' · ' : s.rank ? '#' + s.rank + ' · ' : ''}${displayEsc(s.name)}</button></div>
-<p class="muted">${label(s)}</p>${realMode() ? `<p class="school-address">${displayEsc(s.address || 'Address unavailable')} · ${esc(s.zip)}</p>` : ''}<p class="muted">${realMode() ? 'Source-linked records' : displayEsc(s.band) + ' · ' + s.coverage + '/6 indicators'}</p>${realMode() && s.program_mentions?.length ? `<p class="mention-line">${esc(s.program_mentions.slice(0, 3).join(' · '))} <small>directory mentions</small></p>` : ''}</div>
-<div class="school-evidence">${realMode() ? `${showIndex ? `<div class="school-evidence-item"><span>${esc(indexLabel)}:</span> <b>${index == null ? 'N/A' : Number(index).toFixed(1)}</b></div>` : ''}<div class="school-evidence-item"><span>Evidence coverage:</span> <b>${coverage(s)}/6</b></div>` : score(s)}</div>
-<div class="school-actions">${compareButton(s)}<button class="secondary small" data-detail="${esc(s.id)}">Details</button>${Number.isFinite(s.lat) && Number.isFinite(s.lon) ? `<button type="button" class="secondary small" data-locate-school="${esc(s.id)}">Show on map</button>` : ''}</div></article>`;
+<p class="muted">${label(s)}</p>${realMode() ? `<p class="school-address">${displayEsc(s.address || 'Address unavailable')} · ${esc(s.zip)}</p>` : ''}<p class="muted">${realMode() ? 'Records with source information' : displayEsc(s.band) + ' · ' + s.coverage + '/6 indicators'}</p>${realMode() && s.program_mentions?.length ? `<p class="mention-line">${esc(s.program_mentions.slice(0, 3).join(' · '))} <small>directory mentions</small></p>` : ''}</div>
+<div class="school-evidence">${realMode() ? `${showIndex ? `<div class="school-evidence-item"><span>${esc(indexLabel)}:</span> <b>${index == null ? 'Not reported' : Number(index).toFixed(1)}</b></div>` : ''}<div class="school-evidence-item"><span>Measures reported:</span> <b>${coverage(s)}/6</b></div>` : score(s)}</div>
+<div class="school-actions">${compareButton(s)}<button class="secondary small" data-detail="${esc(s.id)}">View record</button>${Number.isFinite(s.lat) && Number.isFinite(s.lon) ? `<button type="button" class="secondary small" data-locate-school="${esc(s.id)}">Show on map</button>` : ''}</div></article>`;
 }
 let restoreMapCamera = false, mapWorkspaceView = 'both', mapListRequest = null, suggestionRequest = null, suggestionTimer, mapPanelWidth = 28, layersExpanded = true;
 
@@ -41,10 +41,10 @@ function setupMapSuggestions(){
             try{
                 const r=await api('schools?'+new URLSearchParams({q,limit:'5',sort:'name'}),controller.signal);
                 if(controller.signal.aborted||!box.isConnected||field.value.trim()!==q)return;
-                if(!r.schools?.length){box.innerHTML='<p>No matching suggestions. Apply filters to see full results.</p>';box.hidden=false;announce('No matching school suggestions.');return;}
+                if(!r.schools?.length){box.innerHTML='<p>No suggestions match yet. Try a shorter name or choose Apply filters.</p>';box.hidden=false;announce('No matching school suggestions.');return;}
                 box.innerHTML=r.schools.map(s=>`<button type="button" data-suggest-school="${esc(s.id)}">${displayEsc(s.name)} · ${esc(s.borough)}</button>`).join('');box.hidden=false;
                 announce(`${r.schools.length} school suggestions available. Press Down Arrow to review.`);
-            }catch{if(!controller.signal.aborted&&box.isConnected){box.innerHTML='<p>Suggestions unavailable. Apply filters to search.</p>';box.hidden=false;announce('School suggestions unavailable.');}}
+            }catch{if(!controller.signal.aborted&&box.isConnected){box.innerHTML='<p>Suggestions could not load. You can still choose Apply filters to search.</p>';box.hidden=false;announce('School suggestions unavailable.');}}
         },250);
     });
     box.addEventListener('click',e=>{const button=e.target.closest('[data-suggest-school]');if(button){dismiss();field.focus({preventScroll:true});detail(button.dataset.suggestSchool);}});
@@ -97,18 +97,19 @@ function mapScreen() {
 <div class="map-stage editorial-heading">\
 <div class="landing-screen"><div class="heading stage-heading landing-hero landing-map" style="--landing-image:url('/assets/landing-map.webp')">\
 <div class="landing-copy">\
-<div class="eyebrow">The city as your classroom</div>\
-<h1>Explore maps.<span>New York City school evidence.</span>\
-</h1>\
-<p class="muted"><span class="landing-wide-copy">Search NYC schools, explore nearby evidence and build a shortlist. Confirm current eligibility with official sources.</span><span class="landing-phone-copy">Find schools, review nearby evidence and build a shortlist. Verify eligibility with official sources.</span></p>\
+<div class="eyebrow">GEOGRAPHIC RESEARCH</div>\
+<h1>Find schools for your child</h1>\
+<h2 class="landing-headline">Search by grade or location.</h2>\
+<p class="landing-lead"><strong>Start with a school name, ZIP code or grade.</strong> Use the map to find nearby schools and add the ones you want to compare.</p>\
+<div class="landing-highlights"><div><h3>Find</h3><p>Five NYC boroughs</p></div><div><h3>Explore</h3><p>Local records</p></div><div><h3>Save schools</h3><p>Up to four schools</p></div></div>\
+<section class="landing-context"><h3>Narrow your search</h3><p>Narrow your results by borough, district, grade or school type. Search near an address to find schools within 1 km (about 0.6 miles) in a straight line, not along a walking route.</p></section><section class="landing-context"><h3>Read the map</h3><p>View past traffic records, district boundaries and historical school zones. A numbered circle shows how many schools are grouped together, not a safety score.</p></section><section class="landing-context"><h3>Save your options</h3><p>Open a school record to check its address, grades, available records and dates. Add up to four schools to compare.</p></section><p class="landing-note">Check current admission rules and programs with the school. Historical zones do not establish eligibility.</p>\
 <div class="map-landing-actions"><a class="button" href="#filters" data-scroll="filters">Start exploring</a> <a class="button secondary" href="#compare">Compare selected schools</a></div>\
 </div>\
 </div>\
-<section class="landing-summary" aria-label="Map workspace overview"><div>${homeIcon('school')}<div><strong>Find schools</strong> <span>Search across all five boroughs.</span></div></div><div>${homeIcon('radius')}<div><strong>Explore evidence</strong> <span>Review records, coverage and context.</span></div></div><div>${homeIcon('compare')}<div><strong>Build a shortlist</strong> <span>Compare up to four schools.</span></div></div></section>\
 <section class="map-filter-panel" aria-labelledby="map-filter-title">\
 <div class="map-filter-head">\
-<h2 id="map-filter-title">Refine your search</h2>\
-<span>Start with location or grade.</span>\
+<h2 id="map-filter-title">Find schools</h2>\
+<p class="section-purpose">Start with your child’s grade or a ZIP code. Add filters only if you need fewer results.</p>\
 </div>\
 <form class="filters" id="filters">\
 <div class="map-search-control"><label>Search<input name="q" value="${esc(filters.q || '')}" maxlength="150" placeholder="School name, address or ZIP" aria-describedby="map-suggestion-hint" autocomplete="off">\
@@ -121,18 +122,18 @@ function mapScreen() {
 </label>\
 <label ${realMode() ? 'hidden' : ''}>${realMode() ? 'Safety ranking' : 'Minimum score'}<select name="minimum" ${realMode() ? 'disabled aria-label="Safety rankings are not published"' : ''}>${opt('', realMode() ? 'Not approved' : 'Any score', filters.minimum)}${realMode() ? '' : [40, 55, 70, 85].map(v => opt(v, v + '+', filters.minimum)).join('')}</select>\
 </label>\
-<label>${realMode() ? 'STEM directory mention' : 'STEM program'}<select name="stem">${opt('', 'Any program', filters.stem)}${programs.map(p => opt(p, p, filters.stem)).join('')}</select>\
+<label>${realMode() ? 'STEM programs listed in directory' : 'STEM program'}<select name="stem">${opt('', 'Any program', filters.stem)}${programs.map(p => opt(p, p, filters.stem)).join('')}</select>\
 </label>${realMode() ? `<label>School type<select name="sector">${opt('', 'All types', filters.sector)}${['public', 'charter', 'private'].map(v => opt(v, sectorName({ sector: v }), filters.sector)).join('')}</select>\
 </label>\
-<label>Sort by<select name="sort">${opt('name', 'School name (A-Z)', filters.sort || (mode === 'research' ? 'research' : 'name'))}${measureOptions().map(([v, l]) => opt(v, l, filters.sort || (mode === 'research' ? 'research' : 'name'))).join('')}</select>\
+<label>Sort by<select name="sort">${opt('name', 'Name (A–Z)', filters.sort || (mode === 'research' ? 'research' : 'name'))}${measureOptions().map(([v, l]) => opt(v, l, filters.sort || (mode === 'research' ? 'research' : 'name'))).join('')}</select>\
 </label>` : ''}<label>School grade range<select name="grade_range">${opt('', 'Any range', filters.grade_range)}${(realMode() ? ['0-5', '0-6', '0-8', '0-12', '5-8', '6-8', '6-9', '6-12'] : ['0-5', '0-6', '0-8', '6-8']).map(v => opt(v, v.replace(/^0-/, 'K-'), filters.grade_range)).join('')}</select>\
 </label>\
 <div class="filter-actions">\
 <button>Apply filters</button>\
-<button type="button" class="secondary" id="reset">Reset</button>\
-</div>${realMode() ? `<button type="button" class="secondary map-more-filters" id="map-more-filters" aria-expanded="${Boolean(homeStemFocus || filters.district || filters.stem || filters.grade_range || (filters.sort && filters.sort !== (mode === 'research' ? 'research' : 'name')))}">${(homeStemFocus || filters.district || filters.stem || filters.grade_range || (filters.sort && filters.sort !== (mode === 'research' ? 'research' : 'name'))) ? 'Fewer filters' : 'More filters'}</button>` : ''}</form>${realMode() ? `<div class="address-action map-address-action">\
-<button class="secondary small" type="button" data-near-address="filters">Search near an address</button>${filters.lat && activeOrigin ? `<span>Within 1 km of ${displayEsc(activeOrigin.label)} · straight-line distance</span>` : `<span>Address lookup sends the entered address to NYC Planning.</span>`}</div>` : ''}</section>\
-</div><div id="map-workspace-shell"><div class="map-workspace-toolbar"><div class="map-view-switch" role="group" aria-label="Workspace view"><button type="button" data-map-view="both" aria-pressed="true">Both</button><button type="button" data-map-view="map" aria-pressed="false">Map</button><button type="button" data-map-view="list" aria-pressed="false">List</button></div><div class="map-workspace-tools"><button type="button" class="secondary small" id="expand-workspace" aria-pressed="false">Expand workspace</button><button type="button" class="secondary small" id="viewport-results">Search this map area</button><button type="button" class="secondary small" id="clear-map-area" ${filters.bbox?'':'hidden'}>Clear area</button><button type="button" class="secondary small" id="share-map-view" ${mode==='evidence'&&/^https?:$/.test(location.protocol)?'':'hidden'}>Share filters</button></div><label class="map-panel-resize">Results width <input id="results-width" type="range" min="25" max="45" value="${mapPanelWidth}" aria-label="Results panel width percentage"></label><a href="#compare" class="map-shortlist-link"><span id="map-shortlist-count" aria-live="polite">${chosen.length} of 4 selected</span> · Compare</a></div>\
+<button type="button" class="secondary" id="reset">Clear filters</button>\
+</div>${realMode() ? `<button type="button" class="secondary map-more-filters" id="map-more-filters" aria-expanded="true">Fewer filters</button>` : ''}</form>${realMode() ? `<div class="address-action map-address-action">\
+<button class="secondary small" type="button" data-near-address="filters">Search near an address</button>${filters.lat && activeOrigin ? `<span>Within 1 km of ${displayEsc(activeOrigin.label)} · straight-line distance</span>` : `<span>Address lookup sends the address to NYC Planning only after you agree.</span>`}</div>` : ''}</section>\
+</div><div id="map-workspace-shell"><div class="reading-intro workspace-intro"><h2>Explore matching schools</h2><p>Choose a school from the list to see its details, or use the map to find schools nearby. Choose Add to comparison to save a school for later.</p></div><div class="map-workspace-toolbar"><div class="map-view-switch" role="group" aria-label="Workspace view"><button type="button" data-map-view="both" aria-pressed="true">Map and list</button><button type="button" data-map-view="map" aria-pressed="false">Map</button><button type="button" data-map-view="list" aria-pressed="false">List</button></div><div class="map-workspace-tools"><button type="button" class="secondary small" id="expand-workspace" aria-pressed="false">Expand workspace</button><button type="button" class="secondary small" id="viewport-results">Search this map area</button><button type="button" class="secondary small" id="clear-map-area" ${filters.bbox?'':'hidden'}>Clear area</button><button type="button" class="secondary small" id="share-map-view" ${mode==='evidence'&&/^https?:$/.test(location.protocol)?'':'hidden'}>Share map filters</button></div><label class="map-panel-resize">List width <input id="results-width" type="range" min="25" max="45" value="${mapPanelWidth}" aria-label="Results panel width percentage"></label><a href="#compare" class="map-shortlist-link"><span id="map-shortlist-count" aria-live="polite">${chosen.length} of 4 selected</span> · Compare</a></div>\
 <div class="workspace" data-mobile-view="${mapWorkspaceView}" style="--results-width:${mapPanelWidth}%">\
 <section class="results" aria-label="School results" tabindex="0" id="results" aria-live="polite">\
 <p class="notice">Loading schools…</p>\
@@ -149,12 +150,12 @@ function mapScreen() {
 <button id="zout" aria-label="Zoom out">Zoom out</button>\
 <button id="center" aria-label="Reset map">Reset map</button>\
 <button id="fit" aria-label="Fit matching schools">Fit schools</button>\
-<button id="buffers" aria-pressed="${showBuffers}" aria-label="Toggle 200 meter buffers">200 m</button>\
-</div>${realMode() ? `<details class="map-layer-manager" ${layersExpanded?'open':''}><summary>Map layers and evidence</summary><div class="layer-control">\
+<button id="buffers" aria-pressed="${showBuffers}" aria-label="Toggle 200 meter buffers">200 m radius</button>\
+</div>${realMode() ? `<details class="map-layer-manager" open><summary>Map layers and evidence</summary><div class="layer-control">\
 <label for="layer-select">Map layer</label>\
 <select id="layer-select">${opt('', 'Street map only', mapLayer)}${Object.entries(layerChoices).map(([v, l]) => opt(v, l, mapLayer)).join('')}</select>\
-<label for="measure-select">Evidence</label>\
-<select id="measure-select">${opt('', 'School locations (no index)', mapMeasure)}${measureOptions().map(([v, l]) => opt(v, l, mapMeasure)).join('')}</select>\
+<label for="measure-select">Records to display</label>\
+<select id="measure-select">${opt('', 'School locations', mapMeasure)}${measureOptions().map(([v, l]) => opt(v, l, mapMeasure)).join('')}</select>\
 <small id="layer-status" role="status">\
 </small>\
 </div></details>` : ''}<div class="map-credit">\
@@ -163,33 +164,28 @@ function mapScreen() {
 <div class="legend">${realMode() ? '<span id="measure-legend">' + indexLegend() + '</span> <span id="grid-legend" hidden>Crash cells: green 1-4 · yellow-green 5-14 · yellow 15-29 · orange 30-59 · red 60+ (2023-25; no exposure adjustment).</span>' : bands.map(b => `<span><i class="dot" style="background:${b[1]}"></i>${esc(b[2])}</span>`).join('') + '<span><i class="dot" style="background:#666"></i>Insufficient data</span>'}</div>\
 </section>\
 </div></div>\
-<div class="scene-facts" aria-label="Discovery scope">\
-<div><strong>${catalogTotal.toLocaleString()}</strong> <span>${realMode() ? 'School records in the evidence snapshot' : 'School records in this mode'}</span></div>\
-<div><strong>5</strong> <span>NYC boroughs</span></div>\
-<div><strong>200 m</strong> <span>Traffic study radius · not walking distance</span></div>\
 </div>\
-</div>\
-<details class="map-notes">\
-<summary>Geographic layers and limitations</summary>\
+<details open class="map-notes">\
+<summary>Map details: what the map can and cannot show</summary>\
 <p>200-meter buffers are approximate screening buffers, not route distances. Markers remain at their coordinates; zoom in to separate nearby schools. The street basemap is supplied by OpenStreetMap when available. Street tiles are requested directly from OpenStreetMap; only the visible map area is requested, not school search text. Map coverage and availability depend on the provider. ${realMode() ? 'District, ZIP, historical attendance-zone and neighborhood polygons are available. Private-sector citywide coverage is incomplete; schools without reconciled map points are not mapped. Switch the evidence selector to see aggregated school observations. Cluster numbers are counts of schools, not metric values. Zoom to separate. The crash-density grid shows reported geocoded events in approximately 250 m cells. Blank cells are not scored; colored cells are not exposure-adjusted risk predictions. No individual collision locations are served.' : 'District, ZIP, attendance-zone, neighborhood, traffic and environmental layers require verified imports.'} Offline preview is not a street map.</p>\
 </details>\
 <section class="map-guide" aria-label="Reading the map">\
-<div class="map-guide-intro"><div class="eyebrow">Geography is context</div><h2>Read the map with confidence.</h2><p>Use locations to find possibilities, and observations to ask better questions.</p></div>\
+<div class="map-guide-intro"><div class="eyebrow">Map guidance</div><h2>What does the map tell me?</h2><p>Use the map to find schools and understand nearby records. It cannot tell you how safe a school is today.</p></div>\
 <article class="feature">\
 <div class="eyebrow">Location</div>\
-<h3>Start near home</h3>\
-<p>ZIP search uses the listed postal code. Address search covers 1 km in a straight line, not a travel route.</p>\
+<h3>Find schools near home</h3>\
+<p>ZIP searches match postal codes; address searches cover a 1 km straight-line radius. Check the actual journey separately.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Evidence</div>\
-<h3>Read the map</h3>\
-<p>Colors show relative indices, not predicted safety. Clusters count schools; crash cells count reported events.</p>\
+<h3>Understand the colors and numbers</h3>\
+<p>${realMode()?'Map colors represent reported evidence, not predicted safety.':'Map colors represent illustrative scores, not predicted safety.'} Clusters count schools; crash cells count reported events.</p>\
 </article>\
 <article class="feature">\
 <div class="eyebrow">Next step</div>\
 <h3>Build a shortlist</h3>\
-<p>Compare school records, then verify admissions, travel and programs with official sources.</p>\
-<a href="#method">Review methodology</a>\
+<p>Use Details to check coverage and Compare to save up to four schools. Confirm admissions, travel and programs with official sources.</p>\
+<a href="#compare">Review your shortlist</a> · <a href="#method">Review methodology</a>\
 </article>\
 </section>\
 </section>`;
@@ -206,8 +202,8 @@ function mapScreen() {
         const params=new URLSearchParams();for(const key of ['borough','sector','grade'])if(filters[key])params.set(key,filters[key]);if(mapMeasure&&mapMeasure!=='research')params.set('measure',mapMeasure);if(mapLayer)params.set('layer',mapLayer);
         const url=new URL(location.href);url.pathname='/';url.search='';url.hash='map/view/'+params.toString();
         const existing=$('#map-share-panel');if(existing)existing.remove();
-        const panel=document.createElement('div');panel.id='map-share-panel';panel.className='notice';panel.innerHTML='<p>Share public filters and the active evidence layer. Searches, addresses, coordinates and school selections are excluded.</p><label>Shareable map link<input type="url" readonly></label><button type="button" class="secondary small">Copy link</button><span role="status"></span>';
-        shell.querySelector('.map-workspace-toolbar').after(panel);const input=panel.querySelector('input');input.value=url.href;input.focus();input.select();panel.querySelector('button').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);panel.querySelector('[role=status]').textContent=' Link copied.';}catch{input.focus();input.select();panel.querySelector('[role=status]').textContent=' Copy the selected link manually.';}};
+        const panel=document.createElement('div');panel.id='map-share-panel';panel.className='notice';panel.innerHTML='<p>This link includes the borough, school type, grade and map layer you selected, when set. It does not include your search text, address, coordinates or saved schools.</p><label>Shareable map link<input type="url" readonly></label><button type="button" class="secondary small">Copy link</button><span role="status"></span>';
+        shell.querySelector('.map-workspace-toolbar').after(panel);const input=panel.querySelector('input');input.value=url.href;input.focus();input.select();panel.querySelector('button').onclick=async()=>{try{await navigator.clipboard.writeText(input.value);panel.querySelector('[role=status]').textContent=' Link copied.';}catch{input.focus();input.select();panel.querySelector('[role=status]').textContent=' We couldn’t copy automatically. Copy the selected link yourself.';}};
     });
     document.querySelectorAll('[data-map-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapView===mapWorkspaceView)));
 
@@ -254,6 +250,7 @@ function mapScreen() {
 async function loadSchools() {
     const e = epoch, req = ++requestEpoch;
     mapListRequest?.abort(); const request=new AbortController();mapListRequest=request;
+    $('#results')?.setAttribute('aria-busy','true');
     try {
         const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v !== ''));
         params.set('limit', String(pageSize));
@@ -289,11 +286,11 @@ async function loadSchools() {
         if (title)
             title.textContent = /^\d{5}$/.test(zip) ? 'ZIP ' + zip : 'New York City';
         $('#results').innerHTML = `<div class="listhead">\
-<b>${res.total.toLocaleString()} matching ${res.total === 1 ? 'school' : 'schools'}</b><p class="muted result-range">${filters.bbox?'Filtered to selected map area · ':''}${all.length ? `Showing ${(pageOffset + 1).toLocaleString()}-${(pageOffset + all.length).toLocaleString()} of ${res.total.toLocaleString()}.` : 'No results to display.'}</p><div class="muted">${realMode() ? `<span class="map-sector-summary">${(res.sector_counts?.public || 0).toLocaleString()} public · ${(res.sector_counts?.charter || 0).toLocaleString()} charter · ${(res.sector_counts?.private || 0).toLocaleString()} private</span> <span class="map-sort-summary">${res.sort === 'name' ? 'Alphabetical' : res.sort === 'research' ? 'Exploratory index, highest first; missing values last' : res.sort === 'survey' ? 'Descending reported guardian agreement percentage (not school quality)' : 'Descending observed-measure index (not school quality)'}</span> <span class="map-evidence-caution">Private-school coverage is incomplete. No public safety ranking is approved.</span>` : 'Sorted by score within your results; unscored records appear last. The map shows the current page of results.'}</div>
-${appliedFilters()}</div>${all.length ? all.map(listCard).join('') : '<p class="notice">No matching records. Change filters or check data availability.</p>'}${unmapped.length ? `<section class="related-list">\
-<h3>${unmapped.length} additional catalog ${unmapped.length === 1 ? 'record' : 'records'} - map point pending</h3>\
-<details>\
-<summary>Review schools without reconciled coordinates</summary>${unmapped.map(r => `<article>\
+<b>${res.total.toLocaleString()} matching ${res.total === 1 ? 'school' : 'schools'}</b><p class="muted result-range">${filters.bbox?'Filtered to selected map area · ':''}${all.length ? `Showing ${(pageOffset + 1).toLocaleString()}-${(pageOffset + all.length).toLocaleString()} of ${res.total.toLocaleString()}.` : 'No mapped schools match yet.'}</p><div class="muted">${realMode() ? `<span class="map-sector-summary">${(res.sector_counts?.public || 0).toLocaleString()} public · ${(res.sector_counts?.charter || 0).toLocaleString()} charter · ${(res.sector_counts?.private || 0).toLocaleString()} private</span> <span class="map-sort-summary">${res.sort === 'name' ? 'Alphabetical' : res.sort === 'research' ? 'Exploratory index, highest first; missing values last' : res.sort === 'survey' ? 'Highest reported guardian agreement first (not a school rating)' : 'Highest relative measure index first (not a school rating)'}</span> <span class="map-evidence-caution">Private-school coverage is incomplete. No public safety ranking is approved.</span>` : 'Sorted by score within your results; unscored records appear last. The map shows the current page of results.'}</div>
+${appliedFilters()}</div>${all.length ? all.map(listCard).join('') : '<p class="notice">No mapped schools match this search. Try a shorter name, a nearby ZIP code or fewer filters. Some schools, especially private schools, are not in this map.</p><div class="recovery-actions"><button type="button" class="secondary" data-scroll="filters">Edit search</button><button type="button" class="secondary" data-reset-map>Clear all filters</button></div>'}${unmapped.length ? `<section class="related-list">\
+<h3>${unmapped.length} additional catalog ${unmapped.length === 1 ? 'record' : 'records'} - location not yet matched</h3>\
+<details open>\
+<summary>See schools without a verified map location</summary>${unmapped.map(r => `<article>\
 <b>${displayEsc(r.name)}</b>\
 <p>${esc(sectorName(r))} · ${displayEsc(r.grade_label)} · ${displayEsc(r.address)} · ${esc(r.zip)}</p>\
 <p>${displayEsc(r.note)}</p>\
@@ -330,8 +327,10 @@ ${appliedFilters()}</div>${all.length ? all.map(listCard).join('') : '<p class="
             relatedRecords = [];
             zipGeometry = null;
             drawMap();
-            $('#results').innerHTML = '<p class="notice" role="alert">Unable to load schools. <button id="retry">Retry</button></p>';
+            $('#results').innerHTML = '<p class="notice" role="alert">We couldn’t load schools. Your filters are still here. <button id="retry">Try again</button></p>';
         }
+    } finally {
+        if(e===epoch && req===requestEpoch) $('#results')?.removeAttribute('aria-busy');
     }
 }
 

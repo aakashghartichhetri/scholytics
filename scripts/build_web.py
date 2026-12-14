@@ -41,7 +41,6 @@ def assemble(root=ROOT):
 
 
 def build(check=False):
-    from scripts.preview import build as build_preview
 
     outputs = assemble(ROOT)
     stale = []
@@ -55,17 +54,7 @@ def build(check=False):
     if stale:
         print('Stale frontend assets: ' + ', '.join(stale))
         return 1
-    preview = ROOT / 'artifacts/preview.html'
-    if check:
-        with TemporaryDirectory() as tmp:
-            generated = Path(tmp) / 'preview.html'
-            build_preview(generated)
-            if not preview.exists() or preview.read_bytes() != generated.read_bytes():
-                print('Stale offline preview: artifacts/preview.html')
-                return 1
-    else:
-        build_preview(preview)
-    print('Frontend bundles and fictional offline preview ' + ('verified.' if check else 'built.'))
+    print('Frontend bundles ' + ('verified.' if check else 'built.'))
     return 0
 
 
