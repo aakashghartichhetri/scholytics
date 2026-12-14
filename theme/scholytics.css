@@ -1655,6 +1655,12 @@ main[data-page=method] > .editorial-reading-bottom { max-width:1500px; margin:0 
   header { padding-inline:max(var(--pad),calc((100% - 1500px) / 2)); }
   header nav { gap:clamp(4px,1.25vw,22px); }
 }
+@media screen and (min-width:901px) and (max-width:960px) {
+  header { gap:12px; }
+  header nav { gap:2px; }
+  header nav a { padding-inline:2px; }
+  header nav a::after { left:2px; right:2px; }
+}
 @media screen and (max-width:900px) {
   header { justify-content:center; padding-top:calc(10px + env(safe-area-inset-top,0px)); padding-bottom:10px; }
 }
